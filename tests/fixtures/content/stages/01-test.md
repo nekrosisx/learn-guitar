@@ -1,0 +1,29 @@
+---
+id: stage-1
+order: 1
+title: Both hands
+weeks: "1-3"
+branch: null
+requires: [stage-0]
+goal: Play cleanly.
+checks:
+  - id: s1-spider-70
+    text: Spider at 70 bpm.
+    kind: tempo
+    bpm: 70
+    subdivision: eighth
+  - id: s1-changes-g-c
+    text: 30 changes between G and C.
+    kind: count
+    target: 30
+    chords: [G, C]
+  - id: s1-orphan
+    text: Nothing practises this but it is manual.
+    kind: tempo
+    bpm: 200
+songs:
+  - title: Seven Nation Army
+    artist: The White Stripes
+    why: One string riff.
+---
+Stage body.

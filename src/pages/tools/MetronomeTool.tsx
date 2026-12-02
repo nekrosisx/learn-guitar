@@ -1,0 +1,79 @@
+import { useEffect, useRef, useState } from 'react';
+import { metronome } from '../../audio/metronome';
+import { MAX_BPM, MIN_BPM, Subdivision, TIME_SIGNATURES, clampBpm, parseTimeSignature, tapTempo } from '../../audio/timing';
+
+const SUBS: { id: Subdivision; label: string }[] = [
+  { id: 'quarter', label: 'Beats only' },
+  { id: 'eighth', label: 'Eighths' },
+  { id: 'triplet', label: 'Triplets' },
+  { id: 'sixteenth', label: 'Sixteenths' },
+];
+
+export function MetronomeTool({ query }: { query: URLSearchParams }) {
+  const q = (k: string) => query.get(k);
+  const [bpm, setBpm] = useState(clampBpm(Number(q('bpm')) || 80));
+  const [ts, setTs] = useState(TIME_SIGNATURES.includes(q('ts') as never) ? q('ts')! : '4/4');
+  const [sub, setSub] = useState<Subdivision>(SUBS.some((s) => s.id === q('sub')) ? (q('sub') as Subdivision) : 'quarter');
+  const [running, setRunning] = useState(false);
+  const [beat, setBeat] = useState(-1);
+  const taps = useRef<number[]>([]);
+  const { beats } = parseTimeSignature(ts);
+
+  useEffect(() => {
+    metronome.set({ bpm, timeSignature: ts, subdivision: sub });
+  }, [bpm, ts, sub]);
+  useEffect(() => {
+    metronome.onClick = (i) => setBeat(i.subIndex === 0 ? i.beatInBar : -2 - i.beatInBar);
+    return () => {
+      metronome.stop();
+      metronome.onClick = undefined;
+    };
+  }, []);
+
+  const toggle = () => {
+    if (running) {
+      metronome.stop();
+      setRunning(false);
+      setBeat(-1);
+    } else {
+      metronome.set({ bpm, timeSignature: ts, subdivision: sub });
+      metronome.start();
+      setRunning(true);
+    }
+  };
+  const tap = () => {
+    const now = performance.now();
+    taps.current = [...taps.current.filter((t) => now - t < 2000), now];
+    const b = tapTempo(taps.current);
+    if (b) setBpm(b);
+  };
+
+  return (
+    <div className="tool">
+      <div className="bpm-display" aria-live="polite">{bpm}<small> bpm</small></div>
+      <div className="beats" aria-hidden="true">
+        {Array.from({ length: beats }, (_, i) => <span key={i} className={'dot' + (i === 0 ? ' first' : '') + (beat === i ? ' lit' : '')} />)}
+      </div>
+      <div className="row stepper">
+        <button onClick={() => setBpm((b) => clampBpm(b - 5))} aria-label="Slower by 5">-5</button>
+        <button onClick={() => setBpm((b) => clampBpm(b - 1))} aria-label="Slower by 1">-1</button>
+        <button onClick={() => setBpm((b) => clampBpm(b + 1))} aria-label="Faster by 1">+1</button>
+        <button onClick={() => setBpm((b) => clampBpm(b + 5))} aria-label="Faster by 5">+5</button>
+      </div>
+      <input type="range" min={MIN_BPM} max={MAX_BPM} value={bpm} onChange={(e) => setBpm(Number(e.target.value))} aria-label="Tempo" />
+      <button className="primary big" onClick={toggle}>{running ? 'Stop' : 'Start'}</button>
+      <button className="big" onClick={tap}>Tap tempo</button>
+      <label>Beats in a bar
+        <select value={ts} onChange={(e) => setTs(e.target.value)}>
+          {TIME_SIGNATURES.map((t) => <option key={t}>{t}</option>)}
+        </select>
+      </label>
+      <label>Clicks
+        <select value={sub} onChange={(e) => setSub(e.target.value as Subdivision)}>
+          {SUBS.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
+        </select>
+      </label>
+      <p className="meta">The first beat of each bar is higher. In 6/8 and 7/8 the tempo counts eighth notes.</p>
+    </div>
+  );
+}
