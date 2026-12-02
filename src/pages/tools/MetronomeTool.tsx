@@ -1,5 +1,9 @@
+import '../../listen/ui/listen.css';
 import { useEffect, useRef, useState } from 'react';
 import { metronome } from '../../audio/metronome';
+import { allExercises } from '../../content';
+import { ListenPanel, isActive } from '../../listen/ui/ListenPanel';
+import { useRun } from '../../listen/run';
 import { MAX_BPM, MIN_BPM, Subdivision, TIME_SIGNATURES, clampBpm, parseTimeSignature, tapTempo } from '../../audio/timing';
 
 const SUBS: { id: Subdivision; label: string }[] = [
@@ -18,6 +22,11 @@ export function MetronomeTool({ query }: { query: URLSearchParams }) {
   const [beat, setBeat] = useState(-1);
   const taps = useRef<number[]>([]);
   const { beats } = parseTimeSignature(ts);
+  const [listen, setListen] = useState(false);
+  const run = useRun('tool');
+  const locked = isActive(run.phase);
+  const ex = q('ex') ? allExercises().find((e) => e.id === q('ex')) : undefined;
+  const sameAsExercise = !!ex && (ex.timeSignature ?? '4/4') === ts && (ex.subdivision ?? 'quarter') === sub;
 
   useEffect(() => {
     metronome.set({ bpm, timeSignature: ts, subdivision: sub });
@@ -30,6 +39,14 @@ export function MetronomeTool({ query }: { query: URLSearchParams }) {
     };
   }, []);
 
+  const toggleListen = (on: boolean) => {
+    if (on && running) {
+      metronome.stop();
+      setRunning(false);
+      setBeat(-1);
+    }
+    setListen(on);
+  };
   const toggle = () => {
     if (running) {
       metronome.stop();
@@ -55,24 +72,40 @@ export function MetronomeTool({ query }: { query: URLSearchParams }) {
         {Array.from({ length: beats }, (_, i) => <span key={i} className={'dot' + (i === 0 ? ' first' : '') + (beat === i ? ' lit' : '')} />)}
       </div>
       <div className="row stepper">
-        <button onClick={() => setBpm((b) => clampBpm(b - 5))} aria-label="Slower by 5">-5</button>
-        <button onClick={() => setBpm((b) => clampBpm(b - 1))} aria-label="Slower by 1">-1</button>
-        <button onClick={() => setBpm((b) => clampBpm(b + 1))} aria-label="Faster by 1">+1</button>
-        <button onClick={() => setBpm((b) => clampBpm(b + 5))} aria-label="Faster by 5">+5</button>
+        <button disabled={locked} onClick={() => setBpm((b) => clampBpm(b - 5))} aria-label="Slower by 5">-5</button>
+        <button disabled={locked} onClick={() => setBpm((b) => clampBpm(b - 1))} aria-label="Slower by 1">-1</button>
+        <button disabled={locked} onClick={() => setBpm((b) => clampBpm(b + 1))} aria-label="Faster by 1">+1</button>
+        <button disabled={locked} onClick={() => setBpm((b) => clampBpm(b + 5))} aria-label="Faster by 5">+5</button>
       </div>
-      <input type="range" min={MIN_BPM} max={MAX_BPM} value={bpm} onChange={(e) => setBpm(Number(e.target.value))} aria-label="Tempo" />
-      <button className="primary big" onClick={toggle}>{running ? 'Stop' : 'Start'}</button>
+      <input type="range" disabled={locked} min={MIN_BPM} max={MAX_BPM} value={bpm} onChange={(e) => setBpm(Number(e.target.value))} aria-label="Tempo" />
+      {!listen && <button className="primary big" onClick={toggle}>{running ? 'Stop' : 'Start'}</button>}
       <button className="big" onClick={tap}>Tap tempo</button>
       <label>Beats in a bar
-        <select value={ts} onChange={(e) => setTs(e.target.value)}>
+        <select disabled={locked} value={ts} onChange={(e) => setTs(e.target.value)}>
           {TIME_SIGNATURES.map((t) => <option key={t}>{t}</option>)}
         </select>
       </label>
       <label>Clicks
-        <select value={sub} onChange={(e) => setSub(e.target.value as Subdivision)}>
+        <select disabled={locked} value={sub} onChange={(e) => setSub(e.target.value as Subdivision)}>
           {SUBS.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
         </select>
       </label>
+      <label className="listen-toggle">
+        <input type="checkbox" checked={listen} onChange={(e) => toggleListen(e.target.checked)} />
+        Listen while I play
+      </label>
+      {listen && (
+        <ListenPanel
+          owner="tool"
+          toggle={false}
+          bpm={bpm}
+          timeSignature={ts}
+          subdivision={sub}
+          tab={sameAsExercise ? ex?.tab : undefined}
+          chords={sameAsExercise && !ex?.tab ? ex?.chords : undefined}
+          intro={<p className="meta">{sameAsExercise && ex?.tab ? 'Every note in the tab is checked.' : 'Every note you play is compared with the nearest click.'}</p>}
+        />
+      )}
       <p className="meta">The first beat of each bar is higher. In 6/8 and 7/8 the tempo counts eighth notes.</p>
     </div>
   );

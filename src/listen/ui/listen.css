@@ -1,0 +1,29 @@
+.listen { margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 10px; }
+.listen-toggle { display: flex; align-items: center; gap: 10px; min-height: 48px; cursor: pointer; font-weight: 600; }
+.listen-toggle input { width: 24px; height: 24px; accent-color: var(--accent); }
+.listen .status { font-weight: 600; margin: 8px 0; min-height: 1.5em; }
+.listen .row button { flex: 1; min-width: 140px; }
+.listen-results { margin-top: 10px; }
+.stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin: 8px 0; }
+.stat { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; }
+.stat b { display: block; font-size: 1.6rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.stat span { color: var(--muted); font-size: .85rem; }
+.verdict { font-weight: 700; padding: 8px 12px; border-radius: 10px; margin: 8px 0; background: var(--bg); border: 2px solid var(--line); }
+.verdict.pass { border-color: var(--good); }
+.verdict.fail { border-color: var(--bad); }
+.dotchart { width: 100%; height: auto; display: block; margin: 8px 0; }
+.dotchart text { fill: var(--muted); font-size: 11px; }
+.dotchart .band { fill: var(--good); opacity: .14; }
+.dotchart .axis { stroke: var(--line); stroke-width: 1; }
+.dotchart .zero { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.dotchart .good { fill: var(--good); }
+.dotchart .off { fill: var(--bad); }
+.dotchart .unclean { stroke: var(--fg); stroke-width: 2; }
+.dotchart .miss { stroke: var(--bad); stroke-width: 2; fill: none; }
+.chart-key { display: flex; gap: 14px; flex-wrap: wrap; font-size: .85rem; color: var(--muted); margin: 0 0 8px; }
+.chart-key i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: -1px; margin-right: 4px; }
+.chart-key .good { background: var(--good); } .chart-key .off { background: var(--bad); }
+.notelist { margin: 6px 0; padding-left: 1.2rem; font-size: .95rem; } .notelist li { margin: 3px 0; }
+.cal ol { padding-left: 1.3rem; } .cal li { margin: 6px 0; }
+.cal .big-count { font-size: 2.4rem; font-weight: 700; text-align: center; margin: 6px 0; font-variant-numeric: tabular-nums; }
+.check-run { margin-top: 8px; }

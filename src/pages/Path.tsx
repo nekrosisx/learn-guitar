@@ -2,6 +2,7 @@ import { content, lessonsOf } from '../content';
 import { checkPassed, passDays, stagePassed, stageUnlocked } from '../progress/rules';
 import { recordPass, removePass, today, useProgress } from '../progress/store';
 import { href } from '../router';
+import { CheckRun } from '../listen/ui/CheckRun';
 
 export function Path() {
   const progress = useProgress();
@@ -45,6 +46,7 @@ export function Path() {
                       </button>
                       {days.includes(day) && <button className="ghost" onClick={() => removePass(c.id, day)}>Undo</button>}
                     </span>
+                    {c.kind === 'tempo' && <CheckRun check={c} />}
                   </li>
                 );
               })}

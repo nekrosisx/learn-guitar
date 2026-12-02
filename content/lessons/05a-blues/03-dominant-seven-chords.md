@@ -43,6 +43,12 @@ exercises:
     subdivision: eighth
     timeSignature: "4/4"
     chords: ["A7", "D7", "E7"]
+    backing:
+      chords: [A7, A7, A7, A7, D7, D7, A7, A7, E7, D7, A7, E7]
+      feel: shuffle
+      drums: shuffle
+      bass: root-fifth
+      loop: true
     instructions: >
       Play A7, D7 and E7 using Pattern 2 (D - D U D - D U). One chord per bar.
       Play A7 for four bars, D7 for two, A7 for two, E7 for one, D7 for one, A7

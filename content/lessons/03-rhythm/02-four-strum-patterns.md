@@ -13,6 +13,12 @@ exercises:
     subdivision: eighth
     timeSignature: "4/4"
     chords: ["G"]
+    backing:
+      chords: [G, G, G, G]
+      feel: straight
+      drums: rock
+      bass: root
+      loop: true
     instructions: >
       Hold G. Play Pattern 1 (D U D U D U D U) for 4 bars. Then Pattern 2 (D - D U
       D - D U) for 4 bars. Count out loud: 1 & 2 & 3 & 4 &. In the dashes your
@@ -26,6 +32,12 @@ exercises:
     subdivision: eighth
     timeSignature: "4/4"
     chords: ["Em"]
+    backing:
+      chords: [Em, Em, Em, Em]
+      feel: straight
+      drums: rock
+      bass: root
+      loop: true
     instructions: >
       Hold Em. Play Pattern 3 (D - D - D U D U) for 4 bars. Then Pattern 4 (D - D
       U - U D U) for 4 bars. Count out loud. Keep the hand moving down and up the
@@ -38,6 +50,12 @@ exercises:
     subdivision: eighth
     timeSignature: "4/4"
     chords: ["Em", "D"]
+    backing:
+      chords: [Em, D, Em, D]
+      feel: straight
+      drums: rock
+      bass: root
+      loop: true
     instructions: >
       Play Pattern 2 on Em for one bar, then Pattern 2 on D for one bar. Change
       chords on the first down strum of the bar. Keep the strumming hand going

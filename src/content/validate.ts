@@ -8,6 +8,29 @@ export function chordRefs(body: string): string[] {
   return [...body.matchAll(CHORD_LINE)].map((m) => m[1].trim());
 }
 
+export const FEELS = ['straight', 'shuffle'];
+export const DRUMS = ['rock', 'shuffle', 'half-time', 'waltz', 'odd-5-4', 'odd-7-8-223', 'odd-7-8-322', 'none'];
+export const BASSES = ['root', 'root-fifth', 'walking', 'none'];
+
+/** Splits one bar of a backing chord list: "G C" -> ["G", "C"]; "F (small)" stays one name. */
+export function barChords(bar: string): string[] {
+  return bar.match(/[^\s(]+(?:\s*\([^)]*\))?/g) ?? [];
+}
+
+function validateBacking(id: string, b: NonNullable<Content['lessons'][0]['exercises'][0]['backing']>, c: Content, err: (m: string) => void) {
+  if (!b.chords.length) err(`exercise ${id}: backing needs at least one chord bar`);
+  b.chords.forEach((bar, i) => {
+    const names = barChords(bar);
+    if (!names.length) err(`exercise ${id}: backing bar ${i + 1} is empty`);
+    for (const n of names) {
+      if (!c.chords[n]) err(`exercise ${id}: backing uses unknown chord "${n}"`);
+    }
+  });
+  if (!FEELS.includes(b.feel)) err(`exercise ${id}: backing feel "${b.feel}" must be one of ${FEELS.join(', ')}`);
+  if (!DRUMS.includes(b.drums)) err(`exercise ${id}: backing drums "${b.drums}" must be one of ${DRUMS.join(', ')}`);
+  if (!BASSES.includes(b.bass)) err(`exercise ${id}: backing bass "${b.bass}" must be one of ${BASSES.join(', ')}`);
+}
+
 /** Returns a list of problems. Errors should be fixed; warnings are advisory. */
 export function validate(c: Content): Problem[] {
   const out: Problem[] = [];
@@ -58,6 +81,7 @@ export function validate(c: Content): Problem[] {
       for (const n of e.chords) {
         if (!c.chords[n]) err(`exercise ${e.id} uses unknown chord "${n}"`, l.file);
       }
+      if (e.backing) validateBacking(e.id, e.backing, c, (m) => err(m, l.file));
       for (const n of chordRefs(e.instructions)) {
         if (!c.chords[n]) err(`exercise ${e.id}: unknown chord "${n}"`, l.file);
       }

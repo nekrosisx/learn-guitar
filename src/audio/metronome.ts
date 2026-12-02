@@ -18,12 +18,15 @@ export class Metronome {
   private nextTime = 0;
   private index = 0;
   running = false;
+  /** audio-clock time of click number 0 (the first beat of a bar) of the current run */
+  startTime = 0;
 
   set(s: Partial<MetronomeSettings>) {
     const before = this.settings;
     this.settings = { ...before, ...s, bpm: clampBpm(s.bpm ?? before.bpm) };
     if (this.running && (s.timeSignature || s.subdivision) && (s.timeSignature !== before.timeSignature || s.subdivision !== before.subdivision)) {
       this.index = 0; // restart the bar when the meter changes
+      this.startTime = this.nextTime;
     }
   }
 
@@ -33,6 +36,7 @@ export class Metronome {
     this.running = true;
     this.index = 0;
     this.nextTime = ctx.currentTime + 0.06;
+    this.startTime = this.nextTime;
     this.timer = window.setInterval(() => this.tick(), LOOKAHEAD_MS);
     this.tick();
   }

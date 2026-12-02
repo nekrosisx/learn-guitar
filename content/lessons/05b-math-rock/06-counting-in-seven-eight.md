@@ -13,6 +13,12 @@ exercises:
     subdivision: eighth
     timeSignature: "7/8"
     chords: ["Em"]
+    backing:
+      chords: [Em, Em]
+      feel: straight
+      drums: odd-7-8-223
+      bass: root
+      loop: true
     instructions: >
       Set the metronome to 7/8. It clicks on every eighth note. Hold Em. Play a
       down strum on each of the seven eighth notes. Say the count: 1 2 3 4 5 6 7.
@@ -26,6 +32,12 @@ exercises:
     subdivision: eighth
     timeSignature: "7/8"
     chords: []
+    backing:
+      chords: [Em, Em]
+      feel: straight
+      drums: odd-7-8-322
+      bass: root
+      loop: true
     instructions: >
       Play the two-bar riff in the tab. The first bar is grouped 2+2+3. The second
       bar is grouped 3+2+2. Use down-up picking. Accent the first note of every

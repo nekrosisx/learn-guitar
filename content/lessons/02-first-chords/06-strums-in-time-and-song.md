@@ -13,6 +13,12 @@ exercises:
     subdivision: quarter
     timeSignature: "4/4"
     chords: [A, D]
+    backing:
+      chords: [A, A, D, D]
+      feel: straight
+      drums: rock
+      bass: root
+      loop: true
     instructions: >
       Play A for four beats with one down strum per beat. Then play D for four beats. Count aloud: 1 2 3 4. Keep going for two minutes. Start at 60 bpm. Raise the tempo by 5 bpm after three clean passes in a row.
   - id: s2-strum-ex2
@@ -23,6 +29,12 @@ exercises:
     subdivision: quarter
     timeSignature: "4/4"
     chords: [E, A, D]
+    backing:
+      chords: [E, E, A, A, D, D, A, A]
+      feel: straight
+      drums: rock
+      bass: root
+      loop: true
     instructions: >
       Play E for four beats, A for four beats, D for four beats, then A for four beats. Down strum on each beat. Change on beat 1 without a gap. Start at 60 bpm.
   - id: s2-strum-ex3

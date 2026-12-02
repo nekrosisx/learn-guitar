@@ -39,6 +39,12 @@ exercises:
     subdivision: eighth
     timeSignature: "4/4"
     chords: ["C", "F (small)", "G"]
+    backing:
+      chords: [C, "F (small)", G, G]
+      feel: straight
+      drums: rock
+      bass: root
+      loop: true
     instructions: >
       Play Pattern 2 (D - D U D - D U) with one chord per bar in this order: C, F,
       G, G. Say the count 1 & 2 & 3 & 4 & out loud. Change on the first strum of

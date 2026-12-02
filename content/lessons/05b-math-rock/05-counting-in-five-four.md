@@ -13,6 +13,12 @@ exercises:
     subdivision: quarter
     timeSignature: "5/4"
     chords: ["Em"]
+    backing:
+      chords: [Em, Em]
+      feel: straight
+      drums: odd-5-4
+      bass: root
+      loop: true
     instructions: >
       Set the metronome to 5/4. Hold Em. Strum one down strum on each of the five
       beats. Say the count out loud: 1 2 3 4 5. Play the first beat of the bar
@@ -27,6 +33,12 @@ exercises:
     subdivision: eighth
     timeSignature: "5/4"
     chords: []
+    backing:
+      chords: [Em, Em]
+      feel: straight
+      drums: odd-5-4
+      bass: root
+      loop: true
     instructions: >
       Play the riff in the tab on the low E and A strings, in eighth notes. The
       bar has ten eighth notes. The first group has six eighth notes (beats 1 to

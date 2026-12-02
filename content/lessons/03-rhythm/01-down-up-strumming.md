@@ -27,6 +27,12 @@ exercises:
     subdivision: eighth
     timeSignature: "4/4"
     chords: ["Em"]
+    backing:
+      chords: [Em, Em, Em, Em]
+      feel: straight
+      drums: rock
+      bass: root
+      loop: true
     instructions: >
       Hold Em. Strum D U D U D U D U on the count 1 & 2 & 3 & 4 &. Down strums
       fall on the numbers. Up strums fall on the "and". Hit only the top three or

@@ -13,6 +13,12 @@ exercises:
     subdivision: quarter
     timeSignature: "4/4"
     chords: ["A7", "D7", "E7"]
+    backing:
+      chords: [A7, A7, A7, A7, D7, D7, A7, A7, E7, D7, A7, E7]
+      feel: shuffle
+      drums: shuffle
+      bass: root-fifth
+      loop: true
     instructions: >
       Play the 12-bar blues in A with four down strums per bar. The bars are: A7
       A7 A7 A7, D7 D7 A7 A7, E7 D7 A7 E7. Count the bars out loud: say the bar

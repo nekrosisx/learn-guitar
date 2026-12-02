@@ -28,6 +28,12 @@ exercises:
     subdivision: triplet
     timeSignature: "4/4"
     chords: ["A7", "D7", "E7"]
+    backing:
+      chords: [A7, A7, A7, A7, D7, D7, A7, A7, E7, D7, A7, E7]
+      feel: shuffle
+      drums: shuffle
+      bass: root-fifth
+      loop: true
     instructions: >
       Play one round of 12-bar shuffle in A. Then play one round of solo. Then
       another rhythm round, another solo round. Do not stop between rounds. Count

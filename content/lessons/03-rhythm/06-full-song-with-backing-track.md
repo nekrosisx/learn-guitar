@@ -13,6 +13,12 @@ exercises:
     subdivision: eighth
     timeSignature: "4/4"
     chords: ["G", "Em", "C", "D"]
+    backing:
+      chords: [G, Em, C, D]
+      feel: straight
+      drums: rock
+      bass: root-fifth
+      loop: true
     instructions: >
       Play G, Em, C, D with one chord per bar. Use Pattern 2 (D - D U D - D U).
       Say the count 1 & 2 & 3 & 4 & out loud in the first round and in your head

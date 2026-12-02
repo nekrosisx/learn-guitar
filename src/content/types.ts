@@ -31,6 +31,19 @@ export interface Stage {
   file: string;
 }
 
+export type Feel = 'straight' | 'shuffle';
+export type DrumPattern = 'rock' | 'shuffle' | 'half-time' | 'waltz' | 'odd-5-4' | 'odd-7-8-223' | 'odd-7-8-322' | 'none';
+export type BassStyle = 'root' | 'root-fifth' | 'walking' | 'none';
+
+/** Optional backing track for an exercise. `chords` has one entry per bar; "G C" is two chords in one bar. */
+export interface Backing {
+  chords: string[];
+  feel: Feel;
+  drums: DrumPattern;
+  bass: BassStyle;
+  loop: boolean;
+}
+
 export interface Exercise {
   id: string;
   name: string;
@@ -44,6 +57,7 @@ export interface Exercise {
   tab?: string;
   /** ids of checks this exercise helps with (optional) */
   practises?: string[];
+  backing?: Backing;
 }
 
 export interface Lesson {

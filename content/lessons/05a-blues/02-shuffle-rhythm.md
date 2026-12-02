@@ -13,6 +13,12 @@ exercises:
     subdivision: triplet
     timeSignature: "4/4"
     chords: []
+    backing:
+      chords: [A7, A7, A7, A7]
+      feel: shuffle
+      drums: shuffle
+      bass: root-fifth
+      loop: true
     instructions: >
       Play the open A string together with fret 2 on the D string. Then open A
       with fret 4 on the D string. Then open A with fret 5. Then back to fret 4.
@@ -36,6 +42,12 @@ exercises:
     subdivision: triplet
     timeSignature: "4/4"
     chords: []
+    backing:
+      chords: [E7, E7, E7, E7]
+      feel: shuffle
+      drums: shuffle
+      bass: root-fifth
+      loop: true
     instructions: >
       Play the same pattern one string lower: open low E with fret 2, 4, 5, 4 on
       the A string. Use the same fingers. Swing the eighth notes. Mute the strings
@@ -56,6 +68,12 @@ exercises:
     subdivision: triplet
     timeSignature: "4/4"
     chords: ["A7", "D7", "E7"]
+    backing:
+      chords: [A7, A7, A7, A7, D7, D7, A7, A7, E7, D7, A7, E7]
+      feel: shuffle
+      drums: shuffle
+      bass: root-fifth
+      loop: true
     instructions: >
       Play the boogie pattern over the 12-bar in A. The pattern in A is on the A
       and D strings. For D, move it to the open D string with fret 2, 4, 5, 4 on

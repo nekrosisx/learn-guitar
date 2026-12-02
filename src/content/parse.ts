@@ -1,5 +1,5 @@
 import YAML from 'yaml';
-import type { Chords, Content, Exercise, Lesson, Routine, Stage } from './types';
+import type { Backing, Chords, Content, Exercise, Lesson, Routine, Stage } from './types';
 
 export interface Split {
   data: Record<string, unknown>;
@@ -72,6 +72,19 @@ export function toStage(data: Record<string, unknown>, body: string, file: strin
   };
 }
 
+/** Keeps the raw values; validate() reports bad ones. Defaults: straight feel, rock drums, root bass, looping. */
+export function toBacking(v: unknown): Backing | undefined {
+  if (!v || typeof v !== 'object') return undefined;
+  const b = v as Record<string, unknown>;
+  return {
+    chords: arr(b.chords).map((x) => str(x)),
+    feel: str(b.feel, 'straight') as Backing['feel'],
+    drums: str(b.drums, 'rock') as Backing['drums'],
+    bass: str(b.bass, 'root') as Backing['bass'],
+    loop: b.loop === undefined ? true : b.loop !== false,
+  };
+}
+
 export function toLesson(data: Record<string, unknown>, body: string, file: string): Lesson {
   need(data, ['id', 'stage', 'order', 'title'], file);
   const exercises: Exercise[] = arr<Record<string, unknown>>(data.exercises).map((e, i) => {
@@ -89,6 +102,7 @@ export function toLesson(data: Record<string, unknown>, body: string, file: stri
       instructions: str(e.instructions),
       tab: e.tab ? String(e.tab).replace(/\s+$/, '') : undefined,
       practises: arr(e.practises ?? e.checks).map((x) => str(x)),
+      backing: toBacking(e.backing),
     };
   });
   return {

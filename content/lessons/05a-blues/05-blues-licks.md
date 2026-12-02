@@ -38,6 +38,12 @@ exercises:
     subdivision: triplet
     timeSignature: "4/4"
     chords: ["A7", "D7", "E7"]
+    backing:
+      chords: [A7, A7, A7, A7, D7, D7, A7, A7, E7, D7, A7, E7]
+      feel: shuffle
+      drums: shuffle
+      bass: root-fifth
+      loop: true
     instructions: >
       Play the 12-bar blues in A. Play the shuffle in the odd bars (1, 3, 5, 7, 9,
       11) and one lick in the even bars (2, 4, 6, 8, 10, 12). Use Lick 1 and Lick

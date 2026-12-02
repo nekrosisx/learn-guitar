@@ -2,7 +2,9 @@ import type { Exercise } from '../content';
 import { href } from '../router';
 import { ChordDiagram } from './ChordDiagram';
 import { Markdown } from './Markdown';
+import { PlayAlong } from './PlayAlong';
 import { Tab } from './Tab';
+import { ListenPanel } from '../listen/ui/ListenPanel';
 
 export function practiseHref(e: Exercise, bpm?: number) {
   return href('tools/metronome', {
@@ -34,6 +36,20 @@ export function ExerciseCard({ ex, bpm, children }: { ex: Exercise; bpm?: number
       )}
       {!ex.bpm && ex.block === 'changes' && ex.chords.length >= 2 && (
         <a className="button primary" href={href('tools/changes', { a: ex.chords[0], b: ex.chords[1] })}>Practise this</a>
+      )}
+      {ex.backing && (
+        <PlayAlong backing={ex.backing} timeSignature={ex.timeSignature ?? '4/4'} startBpm={bpm ?? ex.bpm?.start ?? 80} targetBpm={ex.bpm?.target} />
+      )}
+      {(ex.bpm || ex.chords.length > 0) && (
+        <ListenPanel
+          owner={'ex:' + ex.id}
+          bpm={bpm ?? ex.bpm?.start ?? 60}
+          timeSignature={ex.timeSignature}
+          subdivision={ex.subdivision}
+          tab={ex.bpm ? ex.tab : undefined}
+          chords={ex.chords}
+          timing={!!ex.bpm}
+        />
       )}
       {children}
     </section>

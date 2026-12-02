@@ -13,6 +13,12 @@ exercises:
     subdivision: eighth
     timeSignature: "5/4"
     chords: ["Em7", "Cadd9"]
+    backing:
+      chords: [Em7, Cadd9]
+      feel: straight
+      drums: odd-5-4
+      bass: root
+      loop: true
     instructions: >
       Use a drum track in 5/4. Play Em7 for one bar and Cadd9 for one bar. Use p i
       m a for one bar and then add a 12th fret harmonic on the last two beats.
