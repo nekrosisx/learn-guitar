@@ -132,3 +132,32 @@ Frontmatter lists the blocks (`id`, `name`, `minutes`, `minutesShort`) and `rule
 
 ## Licenses
 Dependencies must be MIT, Apache 2.0, BSD, ISC, or MPL 2.0.
+
+## Step 3: Play-alongs (`src/playalong/`)
+
+Everything is generated in the browser or loaded from the user's own files. No copyrighted audio ships with the app.
+
+- **Backing tracks from content.** An exercise may have an optional `backing` field:
+  ```yaml
+  backing:
+    chords: [A7, A7, A7, A7, D7, D7, A7, A7, E7, D7, A7, E7]   # one entry per bar; "G C" = two chords in one bar
+    feel: shuffle            # straight | shuffle
+    drums: shuffle           # rock | shuffle | half-time | waltz | odd-5-4 | odd-7-8-223 | odd-7-8-322 | none
+    bass: root-fifth         # root | root-fifth | walking | none
+    loop: true
+  ```
+  The app synthesizes drums (kick, snare, hi-hat from noise and oscillators), bass, and a soft chord pad with the Web Audio API and plays them at the exercise's bpm and time signature, using the same lookahead scheduler as the metronome. Volume per part, and a count-in of one bar.
+- **Drum beats tool.** Tools gets a "Drums" tab: pick a pattern and time signature (incl. 5/4, 7/8 as 2+2+3 and 3+2+2), bpm, play.
+- **Song section looper.** Tools gets a "Song loop" tab: the user loads their own audio files (one full mix, or several parts such as guitar, bass, drums, other made with Demucs on their computer). Files stay on the device (IndexedDB). Waveform display, set loop start/end, speed 50-100% with pitch kept (`HTMLMediaElement.preservesPitch`, or Web Audio with a simple time-stretch), mute/solo per part so the guitar part can be muted.
+- **Speed trainer.** In the looper and in backing tracks: start at a chosen speed; each time the user marks a pass as clean, count it; after 3 clean passes in a row raise speed by 5% (looper) or 5 bpm (backing), up to the target. Same rule as `tempoAdvice`.
+
+## Step 4: Listening (`src/listen/`)
+
+Uses the mic or an audio interface input (`getUserMedia`, processing off). Runs in an AudioWorklet where possible.
+
+- **Latency calibration.** One-time: the app plays clicks, the user plays a muted string on each click; the median offset is stored as input+output latency and subtracted from all timing results.
+- **Timing feedback.** Onset detection (spectral flux with adaptive threshold). Each onset is matched to the nearest expected note time from the metronome or backing track grid (using the exercise's subdivision). Show early/late in milliseconds per note, a running "in time" percentage (within ±30 ms counts as in time), and a simple dot chart per bar.
+- **Clean note check (single notes).** For exercises with a `tab`, parse the tab into the expected sequence of (string, fret) → pitch. After each onset, run pitch detection (the tuner's YIN) on the next ~80 ms and compare to the expected pitch. A note is clean if the pitch matches within 50 cents and the note lasts at least 60% of its expected length without dropping in level by more than a set amount (to catch notes that are cut off or buzz out).
+- **Chord check.** For chord exercises: compute a chroma (12 pitch-class energy) vector after each strum, compare with the chord's expected pitch classes from `chords.json`; report missing strings as "this note didn't ring". Chord-change counter can count clean changes automatically.
+- **Running checks.** A check of kind `tempo` can be run by the app: the user plays the exercise at the check's bpm for 8 bars with the listener on; it passes when ≥90% of notes are clean and in time. A pass is recorded the same way as the manual button.
+- Optional later: Basic Pitch (`@spotify/basic-pitch`, Apache 2.0) for full polyphonic note detection.
