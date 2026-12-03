@@ -3,7 +3,7 @@ import { useSyncExternalStore } from 'react';
 export type ThemePref = 'system' | 'light' | 'dark';
 const KEY = 'lg-theme';
 const listeners = new Set<() => void>();
-const mq = typeof window !== 'undefined' ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+const mq = typeof window !== 'undefined' && typeof window.matchMedia === 'function' ? window.matchMedia('(prefers-color-scheme: dark)') : null;
 
 function readPref(): ThemePref {
   try {
@@ -14,7 +14,7 @@ function readPref(): ThemePref {
   }
 }
 
-let pref: ThemePref = typeof window !== 'undefined' ? readPref() : 'system';
+let pref: ThemePref = typeof localStorage !== 'undefined' ? readPref() : 'system';
 
 export const resolvedTheme = (): 'light' | 'dark' => (pref === 'system' ? (mq?.matches ? 'dark' : 'light') : pref);
 

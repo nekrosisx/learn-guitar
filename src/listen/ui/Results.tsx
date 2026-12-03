@@ -62,7 +62,7 @@ function offBy(r: NoteResult) {
 
 export function ResultList({ results, limit = 12 }: { results: NoteResult[]; limit?: number }) {
   const problems = results.filter((r) => !r.heard || !r.inTime || r.clean === false);
-  if (!problems.length) return <p>No problems found.</p>;
+  if (!problems.length) return <p className="meta">No problems found.</p>;
   return (
     <details>
       <summary>{problems.length} {problems.length === 1 ? 'note' : 'notes'} to look at</summary>
@@ -81,7 +81,7 @@ export function ResultList({ results, limit = 12 }: { results: NoteResult[]; lim
 
 export function Stats({ summary, timing, chords }: { summary: Summary; timing: boolean; chords?: boolean }) {
   return (
-    <div className="stat-row">
+    <div className="stat-row tiles">
       {timing && (
         <div className="stat"><b>{summary.percentInTime}%</b><span>of notes in time (within {IN_TIME_MS} ms)</span></div>
       )}

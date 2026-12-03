@@ -1,1 +1,7 @@
 /* Settings page. */
+.row-icon { flex: none; width: 20px; height: 20px; color: var(--text-3); }
+.seg-wrap { padding: 0 var(--s-4) var(--s-3); }
+.seg-wrap .segmented { margin: 0; }
+.list-row .sub { margin-top: 2px; }
+.list-row > button { flex: none; }
+@media (max-width: 420px) { .list-row > .badge { display: none; } }

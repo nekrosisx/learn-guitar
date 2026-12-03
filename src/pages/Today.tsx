@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import { Check, ChevronDown, Flame, ListChecks } from 'lucide-react';
+import { PageHeader, ProgressRing, toast } from '../ui';
 import { content } from '../content';
 import { ExerciseCard } from '../components/ExerciseCard';
 import { Timer } from '../components/Timer';
@@ -28,30 +30,59 @@ function RecordBox({ item }: { item: PlanItem }) {
       chords: isChanges ? ex.chords : undefined,
     });
     setSaved(true);
+    toast('Saved to your log');
   };
 
   return (
     <div className="record">
+      <h4>Save your result</h4>
       {advice?.raised && <p className="tip">Three clean passes in a row. Try {advice.bpm} bpm today.</p>}
-      {ex.bpm && (
-        <>
+      <div className="record-fields">
+        {ex.bpm && (
           <label>
             Tempo you played (bpm)
             <input type="number" inputMode="numeric" placeholder={String(advice?.bpm ?? ex.bpm.start)} value={bpm} onChange={(e) => setBpm(e.target.value)} />
           </label>
-          <label className="check">
-            <input type="checkbox" checked={clean} onChange={(e) => setClean(e.target.checked)} /> It was clean
+        )}
+        {isChanges && (
+          <label>
+            Changes in one minute
+            <input type="number" inputMode="numeric" value={count} onChange={(e) => setCount(e.target.value)} />
           </label>
-        </>
-      )}
-      {isChanges && (
-        <label>
-          Changes in one minute
-          <input type="number" inputMode="numeric" value={count} onChange={(e) => setCount(e.target.value)} />
+        )}
+      </div>
+      {ex.bpm && (
+        <label className="switch">
+          It was clean
+          <input type="checkbox" role="switch" checked={clean} onChange={(e) => setClean(e.target.checked)} />
         </label>
       )}
-      <button className="primary" onClick={save} disabled={saved}>{saved ? 'Saved' : 'Save'}</button>
+      <button className="primary" onClick={save} disabled={saved}>
+        {saved ? <><Check /> Saved</> : 'Save'}
+      </button>
     </div>
+  );
+}
+
+function Step({ item, index, done, open, onToggle, children }: {
+  item: PlanItem; index: number; done: boolean; open: boolean; onToggle: () => void; children: React.ReactNode;
+}) {
+  const id = 'step-' + item.key;
+  return (
+    <li className={'step' + (open ? ' open' : '') + (done ? ' done-step' : '')}>
+      <button className="step-head" aria-expanded={open} aria-controls={id} onClick={onToggle}>
+        <span className="step-dot" aria-hidden="true">{done ? <Check /> : index + 1}</span>
+        <span className="step-text">
+          <span className="step-block">{item.block.name}</span>
+          <span className="step-name">{item.exercise!.name}</span>
+        </span>
+        <span className="step-min num">{item.minutes} min</span>
+        <ChevronDown className="step-chev" aria-hidden="true" />
+      </button>
+      <div className="step-body" id={id} inert={!open}>
+        <div className="step-inner">{children}</div>
+      </div>
+    </li>
   );
 }
 
@@ -74,54 +105,83 @@ export function Today() {
   const items = plan.items.filter((i) => i.exercise);
   const total = items.reduce((n, i) => n + i.minutes, 0);
   const streak = streakDays(progress.entries, day);
+  const [manual, setManual] = useState<Record<string, boolean>>({});
   const doneToday = new Set(progress.entries.filter((e) => e.date === day).map((e) => e.exerciseId));
 
+  const dateLabel = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+  const eyebrow = dateLabel;
+
   if (!content.stages.length) {
-    return <><h1>Today</h1><p>No lessons found yet.</p></>;
+    return <><PageHeader title="Today" eyebrow={eyebrow} /><p>No lessons found yet.</p></>;
   }
   if (!plan.stage) {
     return (
       <>
-        <h1>Today</h1>
+        <PageHeader title="Today" eyebrow={eyebrow} />
         <p className="card">You have passed every stage. Keep playing songs you love, and pick any lesson from the <a href={href('path')}>Path</a> to revisit.</p>
       </>
     );
   }
+  const isDone = (i: PlanItem) => doneToday.has(i.exercise!.id);
+  const doneCount = items.filter(isDone).length;
+  const doneMin = items.filter(isDone).reduce((n, i) => n + i.minutes, 0);
+  const firstOpen = items.find((i) => !isDone(i))?.key;
+  const isOpen = (i: PlanItem) => manual[i.key] ?? i.key === firstOpen;
+  const toggle = (i: PlanItem) => setManual((m) => ({ ...m, [i.key]: !isOpen(i) }));
+  const value = items.length ? doneCount / items.length : 0;
+  const allDone = items.length > 0 && doneCount === items.length;
+
   return (
     <>
-      <h1>Today</h1>
-      <p className="lead">
-        Stage: <a href={href('path')}>{plan.stage.title}</a>. {plan.stage.goal}
-      </p>
-      <div className="row">
-        <div className="segmented" role="group" aria-label="Session length">
-          <button className={!short ? 'on' : ''} onClick={() => setLen(false)}>30 minutes</button>
-          <button className={short ? 'on' : ''} onClick={() => setLen(true)}>15 minutes</button>
-        </div>
-        <span className="meta">{total} min · {streak > 0 ? `${streak} day streak` : 'start your streak today'}</span>
-      </div>
-      {content.routine.rules.length > 0 && (
-        <details className="rules">
-          <summary>Rules for practising</summary>
-          <ul>{content.routine.rules.map((r, i) => <li key={i}>{r}</li>)}</ul>
-        </details>
-      )}
-      {items.map((item) => (
-        <div key={item.key} className="block">
-          <h2>
-            {item.block.name} <small>{item.minutes} min</small>
-            {item.exercise && doneToday.has(item.exercise.id) && <span className="done">Done</span>}
-          </h2>
-          {item.extraFor && <p className="tip">This check is taking longer than two weeks, so here is extra work on it.</p>}
-          {item.exercise && (
-            <ExerciseCard ex={item.exercise} bpm={tempoAdvice(progress.entries, item.exercise)?.bpm}>
-              <Timer minutes={item.minutes} />
-              <RecordBox key={item.exercise.id + item.key} item={item} />
-              <p className="meta"><a href={href(`lesson/${item.exercise.lessonId}`)}>Read the lesson</a></p>
-            </ExerciseCard>
+      <PageHeader title="Today" eyebrow={eyebrow} />
+      <div className="today-grid">
+        <aside className="today-side">
+          <section className="card today-hero">
+            <div className="hero-top">
+              <ProgressRing value={value} size={72} stroke={7} label={`${doneCount} of ${items.length} steps done`}>
+                <span className="ring-num num">{doneCount}/{items.length}</span>
+              </ProgressRing>
+              <div className="hero-text">
+                <div className="hero-kicker">{allDone ? 'All done for today' : `${doneMin} of ${total} min done`}</div>
+                <a className="hero-stage" href={href('path')}>{plan.stage.title}</a>
+                <p className="hero-goal">{plan.stage.goal}</p>
+              </div>
+            </div>
+            <div className="hero-bottom">
+              <span className={'streak' + (streak > 0 ? ' on' : '')}>
+                <Flame aria-hidden="true" />
+                {streak > 0 ? `${streak} day streak` : 'Start your streak today'}
+              </span>
+              <div className="segmented" role="group" aria-label="Session length">
+                <button className={!short ? 'on' : ''} aria-pressed={!short} onClick={() => setLen(false)}>30 min</button>
+                <button className={short ? 'on' : ''} aria-pressed={short} onClick={() => setLen(true)}>15 min</button>
+              </div>
+            </div>
+          </section>
+          {content.routine.rules.length > 0 && (
+            <details className="card tight rules">
+              <summary>
+                <span className="rules-icon"><ListChecks aria-hidden="true" /></span>
+                <span className="rules-title">Rules for practising</span>
+                <ChevronDown className="rules-chev" aria-hidden="true" />
+              </summary>
+              <ul>{content.routine.rules.map((r, i) => <li key={i}>{r}</li>)}</ul>
+            </details>
           )}
-        </div>
-      ))}
+        </aside>
+        <ol className="steps">
+          {items.map((item, idx) => (
+            <Step key={item.key} item={item} index={idx} done={isDone(item)} open={isOpen(item)} onToggle={() => toggle(item)}>
+              {item.extraFor && <p className="tip">This check is taking longer than two weeks, so here is extra work on it.</p>}
+              <ExerciseCard ex={item.exercise!} bpm={tempoAdvice(progress.entries, item.exercise!)?.bpm}>
+                <Timer minutes={item.minutes} />
+                <RecordBox key={item.exercise!.id + item.key} item={item} />
+                <p className="meta lesson-link"><a href={href(`lesson/${item.exercise!.lessonId}`)}>Read the lesson</a></p>
+              </ExerciseCard>
+            </Step>
+          ))}
+        </ol>
+      </div>
     </>
   );
 }
