@@ -70,7 +70,7 @@ This is the stage check. You play one section of a math rock song in time with a
 
 - Starting at full speed. Go slow first.
 - Losing beat 1 in the odd-time bars. Count out loud.
-- Playing the whole song when only one bar is wrong. Practise that one bar.
+- Playing the whole song when only one bar is wrong. Practice that one bar.
 - Skipping the metronome step.
 
 ## How to tell it is clean

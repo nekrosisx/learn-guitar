@@ -68,7 +68,7 @@ D uses four strings. Do not play the 6th and 5th strings. First finger on the 3r
 - You can strum once and hear a full chord.
 - You get 30 clean changes between A and D in one minute.
 
-## How to practise the changes
+## How to practice the changes
 
 1. Set a timer for one minute. Choose two chords.
 2. Play one down strum on the first chord. Then change to the second chord and strum once. Keep going back and forth.

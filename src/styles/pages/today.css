@@ -59,6 +59,8 @@
 .step-inner > .tip { margin-top: 0; }
 .step .exercise { border: 0; box-shadow: none; padding: 0; margin: 0; background: transparent; }
 .step .ex-title { display: none; }
+.step .chip-min { display: none; }
+.step .chips:not(:has(.chip:not(.chip-min))) { display: none; }
 
 /* Exercise card */
 .exercise { display: flex; flex-direction: column; gap: var(--s-3); }
@@ -105,3 +107,12 @@
 .record label.switch { margin: 0; border-top: 1px solid var(--border); padding-top: 4px; }
 .record > button { align-self: flex-start; min-width: 140px; }
 @media (max-width: 600px) { .record > button { align-self: stretch; } }
+.record-q { display: flex; flex-direction: column; gap: 6px; margin: 0; font-size: .9rem; font-weight: 550; color: var(--text-2); }
+.record-q .segmented { margin: 0; max-width: 260px; }
+.record-q input { max-width: 160px; margin: 0; }
+.mini-stepper { display: flex; align-items: center; gap: var(--s-3); }
+.mini-stepper b { font-size: 1.4rem; color: var(--text); min-width: 5ch; text-align: center; }
+.mini-stepper b small { font-size: .8rem; color: var(--text-2); font-weight: 500; }
+.record .meta { margin: 0; }
+.record-done { flex-direction: row !important; align-items: center; justify-content: space-between; background: var(--good-soft) !important; border-color: transparent !important; }
+.record.record-done > button { min-width: 0; align-self: center; }

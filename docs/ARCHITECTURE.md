@@ -107,7 +107,7 @@ Chord diagrams: write `[chord:G]` on its own line; the app renders it from chord
 
 Frontmatter lists the blocks (`id`, `name`, `minutes`, `minutesShort`) and `rules` (strings). Body explains the routine.
 
-## App behaviour
+## App behavior
 
 - **Today**: builds the daily routine from the current stage: one exercise per block, chosen from the stage's lessons (warm-up rotates in older stages' warm-up/technique exercises). Each block has a countdown timer and a record field (bpm reached, change count, or done). Toggle 30/15 minutes.
 - **Path**: the stages in order. Locked until `requires` are passed. Each stage shows lessons, checks, songs.

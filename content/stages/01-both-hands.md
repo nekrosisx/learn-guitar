@@ -21,7 +21,7 @@ songs:
     why: Famous riff. At this stage play its notes one string at a time.
   - title: Sunshine of Your Love
     artist: Cream
-    why: Riff built from low-string notes, practises hand position changes.
+    why: Riff built from low-string notes, practices hand position changes.
   - title: Day Tripper
     artist: The Beatles
     why: Repeating single-note riff for string crossing and timing.
@@ -30,7 +30,7 @@ songs:
 
 This stage trains your two hands to work together. Your fretting hand presses the strings with one finger on each fret. Your picking hand plays down and up in turn.
 
-The 1-2-3-4 finger exercise is the centre of this stage. You also learn to stop notes with your fretting hand, and you play short riffs on single notes.
+The 1-2-3-4 finger exercise is the center of this stage. You also learn to stop notes with your fretting hand, and you play short riffs on single notes.
 
 To pass the stage, play 1-2-3-4 across all six strings in eighth notes at 70 bpm with no buzzing notes. Pass it on two different days.
 

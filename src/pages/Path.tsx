@@ -52,7 +52,7 @@ export function Path() {
                 <button type="button" className="stage-head" aria-expanded={expanded} aria-controls={panel}
                   onClick={() => setOpen((o) => ({ ...o, [s.id]: !expanded }))}>
                   <span className="stage-main">
-                    <span className="stage-kicker meta">Stage {idx + 1} · weeks {s.weeks}</span>
+                    <span className="stage-kicker meta">Stage {idx + 1} · about {s.weeks} {s.weeks === '1' ? 'week' : 'weeks'}</span>
                     <strong className="stage-title">{s.title}</strong>
                     {s.checks.length > 0 && (
                       <span className="stage-prog">

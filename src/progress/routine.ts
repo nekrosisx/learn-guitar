@@ -69,7 +69,7 @@ export function buildPlan(c: Content, state: ProgressState, today: string, short
 
 export function findExerciseForCheck(checkId: string, chords: string[], pool: Ex[]): Ex | null {
   return (
-    pool.find((e) => e.practises?.includes(checkId)) ??
+    pool.find((e) => e.practices?.includes(checkId)) ??
     pool.find((e) => e.id.startsWith(checkId) || checkId.startsWith(e.id)) ??
     (chords.length ? pool.find((e) => e.block === 'changes' && chords.every((x) => e.chords.includes(x))) : undefined) ??
     null

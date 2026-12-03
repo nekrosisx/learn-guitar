@@ -3,7 +3,7 @@ id: s6a-double-stops
 stage: stage-6a
 order: 1
 title: "Double stops"
-summary: "Play two notes at once on neighbouring strings: shapes, slides, and the IV and V chords."
+summary: "Play two notes at once on neighboring strings: shapes, slides, and the IV and V chords."
 exercises:
   - id: s6a-ds-ex1
     name: "Slide the double-stop shape"
@@ -68,7 +68,7 @@ exercises:
 ---
 ## What it is
 
-A double stop is two notes played at the same time on two neighbouring strings. Early rock and roll players and Texas blues players use them to play a lick that sounds full without a chord. You pick both strings with one stroke.
+A double stop is two notes played at the same time on two neighboring strings. Early rock and roll players and Texas blues players use them to play a lick that sounds full without a chord. You pick both strings with one stroke.
 
 In this lesson you use two pairs of strings: the G and B strings, and the B and high e strings. All the notes are in the A minor pentatonic scale, plus the C sharp (the major third of A), which gives the A7 chord sound. Each lick here is original. It is written in the style of early rock and roll and Texas blues. It is not a copy of any recorded solo.
 

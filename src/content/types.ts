@@ -56,7 +56,7 @@ export interface Exercise {
   instructions: string;
   tab?: string;
   /** ids of checks this exercise helps with (optional) */
-  practises?: string[];
+  practices?: string[];
   backing?: Backing;
 }
 

@@ -62,7 +62,7 @@ Am does not use the 6th string. First finger on the 2nd string fret 1, second fi
 - 30 clean changes from Em to D in one minute.
 - The change from Em to Am has no gap in the sound.
 
-## How to practise the changes
+## How to practice the changes
 
 1. Set a timer for one minute. Choose two chords.
 2. Play one down strum on the first chord. Then change to the second chord and strum once. Keep going back and forth.

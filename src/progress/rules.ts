@@ -63,7 +63,7 @@ export function stageUnlocked(stage: Stage, stages: Stage[], passes: CheckPass[]
   });
 }
 
-/** The stage to practise now: first unlocked, not-yet-passed stage in order. Null when everything is passed. */
+/** The stage to practice now: first unlocked, not-yet-passed stage in order. Null when everything is passed. */
 export function currentStage(stages: Stage[], passes: CheckPass[]): Stage | null {
   const sorted = [...stages].sort((a, b) => a.order - b.order);
   return sorted.find((s) => stageUnlocked(s, stages, passes) && !stagePassed(s, passes)) ?? null;
@@ -85,7 +85,7 @@ export function cleanStreak(entries: LogEntry[], exerciseId: string): { bpm: num
 }
 
 export interface TempoAdvice {
-  bpm: number; // tempo to practise at next
+  bpm: number; // tempo to practice at next
   raised: boolean; // true if the +5 rule fired
   streak: number;
   atTarget: boolean;

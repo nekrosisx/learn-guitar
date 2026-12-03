@@ -25,7 +25,7 @@ Tune at the start of every practice session. New strings go out of tune often.
 
 1. Open the Tuner tool and allow the microphone.
 2. Pluck the 6th string (low E) once with a downstroke. Let it ring.
-3. Read the note. If it says E, turn the tuning peg until the display is in the centre.
+3. Read the note. If it says E, turn the tuning peg until the display is in the center.
 4. If the note is lower than E, turn the peg to tighten the string. If it is higher, loosen the string below the note first and then tighten up to it.
 5. Always finish by tightening the string up to the note. This keeps the string from slipping flat.
 6. Move on to the A string, then D, G, B and high e.
@@ -40,6 +40,6 @@ Tune at the start of every practice session. New strings go out of tune often.
 
 ## How to tell it is right
 
-- Each string shows its right note with the needle near the centre.
+- Each string shows its right note with the needle near the center.
 - Play an open E chord. Every string sounds in tune with the others.
 - You can tune all six strings in under 2 minutes.

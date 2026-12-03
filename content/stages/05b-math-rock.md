@@ -30,4 +30,4 @@ Math rock uses clean, bright guitar sounds, notes picked with the fingers, harmo
 
 This stage teaches the hand skills in small steps. The tapping and harmonics lessons also prepare you for the style of the Ichika Nito song you are learning. Keep the tuning of that song in mind: this app uses standard E tuning. Check the tuning of any song before you play it.
 
-Spend about a week on each lesson. Always practise with a metronome. Odd bar lengths feel wrong until you have counted them out loud many times.
+Spend about a week on each lesson. Always practice with a metronome. Odd bar lengths feel wrong until you have counted them out loud many times.

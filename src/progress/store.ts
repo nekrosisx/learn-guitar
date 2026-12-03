@@ -49,7 +49,9 @@ export const today = () => toISODate(new Date());
 
 export function addEntry(e: Omit<LogEntry, 'id' | 'at' | 'date'> & { date?: string }) {
   const now = Date.now();
-  update((s) => ({ ...s, entries: [...s.entries, { ...e, id: `${now}-${Math.random().toString(36).slice(2, 7)}`, at: now, date: e.date ?? today() }] }));
+  const id = `${now}-${Math.random().toString(36).slice(2, 7)}`;
+  update((s) => ({ ...s, entries: [...s.entries, { ...e, id, at: now, date: e.date ?? today() }] }));
+  return id;
 }
 
 export function removeEntry(id: string) {

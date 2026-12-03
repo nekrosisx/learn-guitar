@@ -101,7 +101,7 @@ export function toLesson(data: Record<string, unknown>, body: string, file: stri
       chords: arr(e.chords).map((x) => str(x)),
       instructions: str(e.instructions),
       tab: e.tab ? String(e.tab).replace(/\s+$/, '') : undefined,
-      practises: arr(e.practises ?? e.checks).map((x) => str(x)),
+      practices: arr(e.practices ?? e.practises ?? e.checks).map((x) => str(x)),
       backing: toBacking(e.backing),
     };
   });

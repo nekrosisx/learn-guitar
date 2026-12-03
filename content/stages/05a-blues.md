@@ -19,7 +19,7 @@ songs:
     why: "A standard 12-bar in E; the shuffle plays under every verse."
   - title: "Hideaway"
     artist: "Freddie King"
-    why: "An instrumental in E with a clear riff and a place to practise short licks."
+    why: "An instrumental in E with a clear riff and a place to practice short licks."
   - title: "Crossroads"
     artist: "Cream"
     why: "A 12-bar in A with a driving rhythm and a pentatonic solo."

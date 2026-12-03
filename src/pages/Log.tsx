@@ -68,7 +68,7 @@ export function Log() {
       <PageHeader title="Log" lead="Your practice, saved on this device." />
 
       <div className="stat-row">
-        <div className="stat"><b>{days.length}</b><span>Days practised</span></div>
+        <div className="stat"><b>{days.length}</b><span>Days practiced</span></div>
         <div className="stat"><b>{streakDays(entries, now)}</b><span>Day streak</span></div>
         <div className="stat"><b>{mins}</b><span>Minutes logged</span></div>
         {topBpm > 0
@@ -81,7 +81,7 @@ export function Log() {
 
       <div className="section-title"><h2>Best tempo</h2></div>
       {best.length === 0 ? (
-        <div className="empty"><Gauge aria-hidden="true" /><p>Nothing yet. Save a clean pass on Today.</p></div>
+        <div className="empty"><Gauge aria-hidden="true" /><p>Nothing yet. On Today, mark a tempo exercise as done and say it was clean.</p></div>
       ) : (
         <ul className="list">
           {best.map(([id, bpm]) => (
@@ -92,7 +92,7 @@ export function Log() {
 
       <div className="section-title"><h2>Chord changes in one minute</h2></div>
       {pairs.size === 0 ? (
-        <div className="empty"><Repeat aria-hidden="true" /><p>Nothing yet. Use Tools, Chord changes.</p></div>
+        <div className="empty"><Repeat aria-hidden="true" /><p>Nothing yet. Count your changes with the Chord changes tool, then save the count.</p></div>
       ) : (
         <div className="grid cols-2">
           {[...pairs].map(([pair, list]) => {

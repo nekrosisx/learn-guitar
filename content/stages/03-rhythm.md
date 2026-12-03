@@ -25,7 +25,7 @@ songs:
     why: "D, C and G in a steady pattern; use palm muting on the verses."
   - title: "Good Riddance (Time of Your Life)"
     artist: "Green Day"
-    why: "Open chords with a repeating pattern; a slow song to practise muting."
+    why: "Open chords with a repeating pattern; a slow song to practice muting."
 ---
 This stage is about the strumming hand. You already know the chords. Now you play them in time.
 

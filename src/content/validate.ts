@@ -88,12 +88,12 @@ export function validate(c: Content): Problem[] {
     }
   }
 
-  // checks practised by some exercise (explicit `practises`, or by chord pair / stage heuristics)
+  // checks practiced by some exercise (explicit `practices`, or by chord pair / stage heuristics)
   for (const s of c.stages) {
     const exs = c.lessons.filter((l) => l.stage === s.id).flatMap((l) => l.exercises);
     for (const ch of s.checks) {
       if (!checkIsPractised(ch, exs)) {
-        warn(`check ${ch.id} is not practised by any exercise in ${s.id}`, s.file);
+        warn(`check ${ch.id} is not practiced by any exercise in ${s.id}`, s.file);
       }
     }
   }
@@ -102,10 +102,10 @@ export function validate(c: Content): Problem[] {
 
 import type { Check, Exercise } from './types';
 
-/** A check is practised if an exercise names it, matches its chord pair, or matches its bpm target. */
+/** A check is practiced if an exercise names it, matches its chord pair, or matches its bpm target. */
 export function checkIsPractised(ch: Check, exercises: Exercise[]): boolean {
   return exercises.some((e) => {
-    if (e.practises?.includes(ch.id)) return true;
+    if (e.practices?.includes(ch.id)) return true;
     if (ch.id.startsWith(e.id) || e.id.startsWith(ch.id)) return true;
     if (ch.kind === 'count' && ch.chords?.length) {
       return ch.chords.every((n) => e.chords.includes(n)) && e.block === 'changes';

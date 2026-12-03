@@ -37,7 +37,7 @@ exercises:
       the verse, then the chorus. Play each section four times without stopping.
       When both sections are clean, play the whole song with a backing track or
       the original recording. Do not stop for mistakes. Keep going. Write down
-      where you made mistakes and practise only those bars the next day.
+      where you made mistakes and practice only those bars the next day.
   - id: s3-song-ex3
     name: "Bm and F in a song"
     block: changes
@@ -67,7 +67,7 @@ This is the stage check. You play one whole song from start to finish with a bac
 
 - Stopping to fix an error. In a band nobody stops.
 - Jumping ahead to the full tempo. Build up 5 bpm at a time.
-- Playing the whole song every time. Practise the hard bar over and over, then the whole song.
+- Playing the whole song every time. Practice the hard bar over and over, then the whole song.
 - Forgetting the muting you learned. Use it where the song needs it.
 
 ## How to tell it is clean

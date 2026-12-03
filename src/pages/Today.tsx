@@ -1,65 +1,92 @@
 import { useEffect, useState } from 'react';
-import { Check, ChevronDown, Flame, ListChecks } from 'lucide-react';
+import { Check, ChevronDown, Flame, ListChecks, Minus, Plus } from 'lucide-react';
 import { PageHeader, ProgressRing, toast } from '../ui';
 import { content } from '../content';
 import { ExerciseCard } from '../components/ExerciseCard';
 import { Timer } from '../components/Timer';
 import { buildPlan, PlanItem } from '../progress/routine';
-import { streakDays, tempoAdvice } from '../progress/rules';
-import { addEntry, markStageStarted, today, useProgress } from '../progress/store';
+import { CLEAN_PASSES_FOR_TEMPO, TEMPO_STEP, streakDays, tempoAdvice } from '../progress/rules';
+import { addEntry, markStageStarted, removeEntry, today, useProgress } from '../progress/store';
 import { href } from '../router';
 
 function RecordBox({ item }: { item: PlanItem }) {
   const progress = useProgress();
   const ex = item.exercise!;
   const advice = tempoAdvice(progress.entries, ex);
-  const [bpm, setBpm] = useState<string>('');
+  const suggested = advice?.bpm ?? ex.bpm?.start ?? 60;
+  const [bpm, setBpm] = useState(suggested);
   const [count, setCount] = useState('');
-  const [clean, setClean] = useState(true);
-  const [saved, setSaved] = useState(false);
+  const [clean, setClean] = useState<boolean | null>(null);
+  const [savedId, setSavedId] = useState<string | null>(null);
   const isChanges = ex.block === 'changes';
+  const hasTempo = !!ex.bpm;
+  const ready = (!hasTempo || clean !== null) && (!isChanges || count !== '');
 
   const save = () => {
-    addEntry({
+    const id = addEntry({
       exerciseId: ex.id,
       block: item.block.id,
       minutes: item.minutes,
-      bpm: ex.bpm ? Number(bpm || advice?.bpm || ex.bpm.start) : undefined,
+      bpm: hasTempo ? bpm : undefined,
       count: isChanges && count ? Number(count) : undefined,
-      clean: ex.bpm ? clean : undefined,
+      clean: hasTempo ? !!clean : undefined,
       chords: isChanges ? ex.chords : undefined,
     });
-    setSaved(true);
-    toast('Saved to your log');
+    setSavedId(id);
+    toast('Added to your log');
   };
+  const undo = () => {
+    if (savedId) removeEntry(savedId);
+    setSavedId(null);
+  };
+
+  if (savedId) {
+    return (
+      <div className="record record-done">
+        <span className="done"><Check /> Done. Added to your log.</span>
+        <button className="ghost sm" onClick={undo}>Undo</button>
+      </div>
+    );
+  }
 
   return (
     <div className="record">
-      <h4>Save your result</h4>
-      {advice?.raised && <p className="tip">Three clean passes in a row. Try {advice.bpm} bpm today.</p>}
-      <div className="record-fields">
-        {ex.bpm && (
-          <label>
-            Tempo you played (bpm)
-            <input type="number" inputMode="numeric" placeholder={String(advice?.bpm ?? ex.bpm.start)} value={bpm} onChange={(e) => setBpm(e.target.value)} />
-          </label>
-        )}
-        {isChanges && (
-          <label>
-            Changes in one minute
-            <input type="number" inputMode="numeric" value={count} onChange={(e) => setCount(e.target.value)} />
-          </label>
-        )}
-      </div>
-      {ex.bpm && (
-        <label className="switch">
-          It was clean
-          <input type="checkbox" role="switch" checked={clean} onChange={(e) => setClean(e.target.checked)} />
+      <h4>Finished this step?</h4>
+      {advice?.raised && <p className="tip">You played it cleanly {advice.streak} times in a row. Try {advice.bpm} bpm today.</p>}
+      {hasTempo && (
+        <>
+          <div className="record-q">
+            <span>Tempo you played at</span>
+            <div className="mini-stepper">
+              <button className="icon sm" aria-label="Slower" onClick={() => setBpm((b) => Math.max(20, b - 5))}><Minus /></button>
+              <b className="num">{bpm} <small>bpm</small></b>
+              <button className="icon sm" aria-label="Faster" onClick={() => setBpm((b) => Math.min(300, b + 5))}><Plus /></button>
+            </div>
+          </div>
+          <div className="record-q">
+            <span>Was it clean? (no missed notes, in time with the click)</span>
+            <div className="segmented" role="group" aria-label="Was it clean?">
+              <button aria-pressed={clean === true} onClick={() => setClean(true)}>Yes</button>
+              <button aria-pressed={clean === false} onClick={() => setClean(false)}>Not yet</button>
+            </div>
+          </div>
+        </>
+      )}
+      {isChanges && (
+        <label className="record-q">
+          <span>Clean chord changes in one minute</span>
+          <input type="number" inputMode="numeric" min={0} value={count} onChange={(e) => setCount(e.target.value)} placeholder="0" />
+          <a className="meta" href={href('tools/changes', { a: ex.chords[0], b: ex.chords[1] })}>Count them with the Chord changes tool</a>
         </label>
       )}
-      <button className="primary" onClick={save} disabled={saved}>
-        {saved ? <><Check /> Saved</> : 'Save'}
-      </button>
+      <p className="meta">
+        {hasTempo
+          ? `After ${CLEAN_PASSES_FOR_TEMPO} clean saves in a row at the same tempo, the app suggests a tempo ${TEMPO_STEP} bpm faster.`
+          : isChanges
+            ? 'This saves your count so you can see it grow in the Log.'
+            : `This adds ${item.minutes} minutes to your practice log.`}
+      </p>
+      <button className="primary" onClick={save} disabled={!ready}><Check /> Mark as done</button>
     </div>
   );
 }
@@ -108,7 +135,7 @@ export function Today() {
   const [manual, setManual] = useState<Record<string, boolean>>({});
   const doneToday = new Set(progress.entries.filter((e) => e.date === day).map((e) => e.exerciseId));
 
-  const dateLabel = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+  const dateLabel = new Date().toLocaleDateString('en-US', { weekday: 'long', day: 'numeric', month: 'long' });
   const eyebrow = dateLabel;
 
   if (!content.stages.length) {
@@ -162,7 +189,7 @@ export function Today() {
             <details className="card tight rules">
               <summary>
                 <span className="rules-icon"><ListChecks aria-hidden="true" /></span>
-                <span className="rules-title">Rules for practising</span>
+                <span className="rules-title">Rules for practicing</span>
                 <ChevronDown className="rules-chev" aria-hidden="true" />
               </summary>
               <ul>{content.routine.rules.map((r, i) => <li key={i}>{r}</li>)}</ul>

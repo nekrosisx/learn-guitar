@@ -3,7 +3,7 @@
 The app uses plain CSS with design tokens, a few React UI helpers, and lucide-react icons.
 
 ## Files
-- `src/styles/tokens.css`: colours, radii, spacing, shadows, motion. Light by default; dark from the system setting or `<html data-theme="dark">`. Never hard-code colours in components; use tokens.
+- `src/styles/tokens.css`: colors, radii, spacing, shadows, motion. Light by default; dark from the system setting or `<html data-theme="dark">`. Never hard-code colors in components; use tokens.
 - `src/styles/base.css`: element defaults, type scale (`h1`, `h2`, `.lead`, `.meta`, `.num`).
 - `src/styles/components.css`: shared components (below).
 - `src/styles/shell.css`: app shell. Sidebar at 960px and up, bottom tab bar below that.
@@ -13,7 +13,7 @@ The app uses plain CSS with design tokens, a few React UI helpers, and lucide-re
 ## Tokens
 Surfaces: `--bg` (page), `--surface` (cards), `--surface-2` (hover, inset wells), `--surface-3` (tracks).
 Lines: `--border`, `--border-strong`. Text: `--text`, `--text-2` (secondary), `--text-3` (tertiary).
-Accent (warm orange): `--accent`, `--accent-hover`, `--accent-soft` (tinted background), `--accent-text` (accent-coloured text with good contrast), `--on-accent`.
+Accent (warm orange): `--accent`, `--accent-hover`, `--accent-soft` (tinted background), `--accent-text` (accent-colored text with good contrast), `--on-accent`.
 Status: `--good`/`--good-soft`, `--bad`/`--bad-soft`, `--warn-soft`/`--warn-text`.
 Radii `--r-sm 8 / md 12 / lg 16 / xl 22 / full`. Spacing `--s-1..--s-10` (4px steps). Shadows `--shadow-1..3`. Motion `--ease`, `--dur-1..3`.
 

@@ -47,7 +47,7 @@ C does not use the 6th string. Third finger on the 5th string fret 3, second fin
 2. Strum all six strings. Fix any buzz.
 3. Place the C fingers and strum from the 5th string.
 4. Change from G to C. Lift all the fingers together. Place the C fingers together. Look ahead at the 5th string, where your third finger lands.
-5. Practise the change slowly, then count the clean changes in one minute.
+5. Practice the change slowly, then count the clean changes in one minute.
 
 ## Common mistakes
 
@@ -62,7 +62,7 @@ C does not use the 6th string. Third finger on the 5th string fret 3, second fin
 - 30 clean changes from G to C in one minute.
 - The change keeps the beat.
 
-## How to practise the changes
+## How to practice the changes
 
 1. Set a timer for one minute. Choose two chords.
 2. Play one down strum on the first chord. Then change to the second chord and strum once. Keep going back and forth.

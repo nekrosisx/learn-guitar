@@ -123,11 +123,11 @@ export function MetronomeTool({ query }: { query: URLSearchParams }) {
 }
 
 function tempoName(bpm: number) {
-  if (bpm < 60) return 'Largo · very slow';
-  if (bpm < 76) return 'Adagio · slow';
-  if (bpm < 108) return 'Andante · walking pace';
-  if (bpm < 120) return 'Moderato · medium';
-  if (bpm < 156) return 'Allegro · lively';
-  if (bpm < 176) return 'Vivace · quick';
-  return 'Presto · very fast';
+  if (bpm < 60) return 'Very slow';
+  if (bpm < 76) return 'Slow';
+  if (bpm < 108) return 'Moderate';
+  if (bpm < 120) return 'Medium';
+  if (bpm < 156) return 'Fast';
+  if (bpm < 176) return 'Very fast';
+  return 'Extremely fast';
 }

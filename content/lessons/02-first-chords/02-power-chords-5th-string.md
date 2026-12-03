@@ -95,7 +95,7 @@ D5: 4th string open, 3rd string fret 2, 2nd string fret 3.
 - You can play the riff without stopping, four rounds in a row.
 - The riff is in time with the click at 90 bpm.
 
-## How to practise the changes
+## How to practice the changes
 
 1. Set a timer for one minute. Choose two chords.
 2. Play one down strum on the first chord. Then change to the second chord and strum once. Keep going back and forth.

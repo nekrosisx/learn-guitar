@@ -22,7 +22,7 @@ export function ExerciseCard({ ex, bpm, children }: { ex: Exercise; bpm?: number
     <section className="card exercise">
       <h3 className="ex-title">{ex.name}</h3>
       <div className="chips">
-        <span className="chip"><Clock aria-hidden="true" />{ex.minutes} min</span>
+        <span className="chip chip-min"><Clock aria-hidden="true" />{ex.minutes} min</span>
         {ex.bpm && <span className="chip"><Gauge aria-hidden="true" />{ex.bpm.start} to {ex.bpm.target} bpm</span>}
         {ex.timeSignature && <span className="chip"><Music2 aria-hidden="true" />{ex.timeSignature}</span>}
       </div>
@@ -34,10 +34,10 @@ export function ExerciseCard({ ex, bpm, children }: { ex: Exercise; bpm?: number
       )}
       {ex.tab && <Tab text={ex.tab} />}
       {ex.bpm && (
-        <a className="button primary ex-cta" href={practiseHref(ex, bpm)}><Play aria-hidden="true" />Practise this{bpm ? ` at ${bpm} bpm` : ''}</a>
+        <a className="button primary ex-cta" href={practiseHref(ex, bpm)}><Play aria-hidden="true" />Practice this{bpm ? ` at ${bpm} bpm` : ''}</a>
       )}
       {!ex.bpm && ex.block === 'changes' && ex.chords.length >= 2 && (
-        <a className="button primary ex-cta" href={href('tools/changes', { a: ex.chords[0], b: ex.chords[1] })}><Play aria-hidden="true" />Practise this</a>
+        <a className="button primary ex-cta" href={href('tools/changes', { a: ex.chords[0], b: ex.chords[1] })}><Play aria-hidden="true" />Practice this</a>
       )}
       {ex.backing && (
         <div className="ex-section">
