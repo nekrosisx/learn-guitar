@@ -1,28 +1,4 @@
-/* Today page, exercise cards, timer. Owned by the Today redesign. */
-.today-grid { display: grid; gap: var(--s-4); align-items: start; }
-.today-side { display: flex; flex-direction: column; gap: var(--s-3); }
-.today-side > .card { margin: 0; }
-@media (min-width: 1000px) {
-  .today-grid { grid-template-columns: minmax(0, 1fr) 320px; gap: var(--s-6); }
-  .today-side { order: 2; position: sticky; top: var(--s-6); }
-}
-
-/* Hero */
-.today-hero { padding: var(--s-5); }
-.hero-top { display: flex; gap: var(--s-4); align-items: center; }
-.ring-num { font-weight: 700; font-size: .95rem; }
-.hero-text { min-width: 0; }
-.hero-kicker { font-size: .78rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--text-3); }
-.hero-stage { display: block; font-size: 1.2rem; font-weight: 700; letter-spacing: -0.015em; color: var(--text); text-decoration: none; line-height: 1.25; margin-top: 2px; }
-.hero-stage:hover { color: var(--accent-text); }
-.hero-goal { margin: 4px 0 0; color: var(--text-2); font-size: .9rem; line-height: 1.45; }
-.hero-bottom { display: flex; flex-direction: column; gap: var(--s-3); margin-top: var(--s-4); padding-top: var(--s-4); border-top: 1px solid var(--border); }
-.hero-bottom .segmented { margin: 0; }
-.streak { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: .92rem; color: var(--text-2); }
-.streak svg { width: 20px; height: 20px; color: var(--text-3); }
-.streak.on { color: var(--text); }
-.streak.on svg { color: var(--accent); fill: var(--accent-soft); }
-
+/* Exercise cards, steps, timer, record box, rules. Shared by Lesson and Home. */
 /* Rules */
 .rules { padding: 0; }
 .rules summary { display: flex; align-items: center; gap: var(--s-3); min-height: 56px; padding: 8px var(--s-4); }

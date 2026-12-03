@@ -61,7 +61,7 @@ Where sources disagree, both views are given.
 
 ## 6. Muting and clean sound
 
-1. **[R]** Silence strings you are not playing. The fretting finger's tip touches the next lower string, and unused fingers lie lightly across strings. This matters most with distortion. (S14, S15)
+1. **[R]** Silence strings you are not playing. The fretting fingertip leans against the next thicker string, the underside of the finger rests on the thinner strings, and unused fingers lie lightly across strings. This matters most with distortion. (S14, S15)
 2. **[R]** Palm muting: the side of the picking hand rests on the strings right by the bridge. Closer to the bridge gives a lighter mute, further away a heavier one. (S15, S17)
 3. **[R]** To stop a chord or make a muted "chuck", release the fretting pressure without lifting the fingers off the strings. (S16)
 4. **[R]** Muting is mostly automatic once learned. Do not overthink it. (S14)

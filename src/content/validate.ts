@@ -1,7 +1,9 @@
+import { jamProblems } from '../playalong/styles';
 import type { Content, Problem } from './types';
 
 const CHORD_LINE = /^\s*\[chord:([^\]]+)\]\s*$/gm;
 const BLOCKS = ['warmup', 'technique', 'changes', 'rhythm', 'song'];
+const KINDS = ['lesson', 'piece'];
 const SUBS = ['quarter', 'eighth', 'triplet', 'sixteenth'];
 
 export function chordRefs(body: string): string[] {
@@ -46,8 +48,8 @@ export function validate(c: Content): Problem[] {
   }
   const checkIds = new Set<string>();
   for (const s of c.stages) {
-    for (const r of s.requires) {
-      if (!stageIds.has(r)) err(`stage ${s.id} requires "${r}" which does not exist`, s.file);
+    if (s.principles.length < 3 || s.principles.length > 6) {
+      err(`stage ${s.id}: needs 3 to 6 principles (has ${s.principles.length})`, s.file);
     }
     for (const ch of s.checks) {
       if (checkIds.has(ch.id)) err(`duplicate check id "${ch.id}"`, s.file);
@@ -60,12 +62,23 @@ export function validate(c: Content): Problem[] {
     }
   }
 
+  // strictly linear: stage orders run 0..N, lesson orders run 1..N inside each stage
+  const stageOrders = c.stages.map((s) => s.order).sort((a, b) => a - b);
+  if (stageOrders.some((o, i) => o !== i)) err(`stage orders must be 0, 1, 2, ... with no gaps or repeats (found ${stageOrders.join(', ')})`);
+  for (const s of c.stages) {
+    const ls = c.lessons.filter((l) => l.stage === s.id);
+    const orders = ls.map((l) => l.order).sort((a, b) => a - b);
+    if (orders.some((o, i) => o !== i + 1)) err(`stage ${s.id}: lesson orders must be 1, 2, 3, ... with no gaps or repeats (found ${orders.join(', ') || 'none'})`, s.file);
+    if (ls.length && !ls.some((l) => l.kind === 'piece')) warn(`stage ${s.id} has no piece (a lesson with kind: piece)`, s.file);
+  }
+
   const lessonIds = new Set<string>();
   const exIds = new Set<string>();
   for (const l of c.lessons) {
     if (lessonIds.has(l.id)) err(`duplicate lesson id "${l.id}"`, l.file);
     lessonIds.add(l.id);
     if (!stageIds.has(l.stage)) err(`lesson ${l.id}: stage "${l.stage}" not found`, l.file);
+    if (!KINDS.includes(l.kind)) err(`lesson ${l.id}: kind "${l.kind}" must be one of ${KINDS.join(', ')}`, l.file);
     for (const n of chordRefs(l.body)) {
       if (!c.chords[n]) err(`lesson ${l.id}: unknown chord "${n}" in [chord:...] line`, l.file);
     }
@@ -81,6 +94,7 @@ export function validate(c: Content): Problem[] {
       for (const n of e.chords) {
         if (!c.chords[n]) err(`exercise ${e.id} uses unknown chord "${n}"`, l.file);
       }
+      if (e.jam) for (const m of jamProblems(e.jam)) err(`exercise ${e.id}: ${m}`, l.file);
       if (e.backing) validateBacking(e.id, e.backing, c, (m) => err(m, l.file));
       for (const n of chordRefs(e.instructions)) {
         if (!c.chords[n]) err(`exercise ${e.id}: unknown chord "${n}"`, l.file);

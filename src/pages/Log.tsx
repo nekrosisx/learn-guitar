@@ -5,6 +5,7 @@ import { removeEntry, today, useProgress } from '../progress/store';
 import { PageHeader, toast } from '../ui';
 
 const WEEKS = 12;
+const OLDER = 'Older exercise'; // an exercise id that is no longer in the lessons
 
 function niceDate(date: string) {
   const [y, m, d] = date.split('-').map(Number);
@@ -81,11 +82,11 @@ export function Log() {
 
       <div className="section-title"><h2>Best tempo</h2></div>
       {best.length === 0 ? (
-        <div className="empty"><Gauge aria-hidden="true" /><p>Nothing yet. On Today, mark a tempo exercise as done and say it was clean.</p></div>
+        <div className="empty"><Gauge aria-hidden="true" /><p>Nothing yet. Finish a step in a lesson that has a tempo, and say it was clean.</p></div>
       ) : (
         <ul className="list">
           {best.map(([id, bpm]) => (
-            <li key={id}><div className="list-row"><span className="grow title">{names.get(id) ?? id}</span><strong className="num">{bpm} bpm</strong></div></li>
+            <li key={id}><div className="list-row"><span className="grow title">{names.get(id) ?? OLDER}</span><strong className="num">{bpm} bpm</strong></div></li>
           ))}
         </ul>
       )}
@@ -130,7 +131,7 @@ export function Log() {
                 <li key={e.id} className="entry">
                   <span className="entry-icon"><Icon aria-hidden="true" /></span>
                   <span className="grow">
-                    <span className="title">{names.get(e.exerciseId) ?? e.exerciseId}</span>
+                    <span className="title">{names.get(e.exerciseId) ?? OLDER}</span>
                     <span className="meta">
                       {[e.bpm ? `${e.bpm} bpm${e.clean ? ' clean' : ''}` : '', e.count != null ? `${e.count} changes` : '', e.minutes ? `${e.minutes} min` : ''].filter(Boolean).join(' · ')}
                     </span>

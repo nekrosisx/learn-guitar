@@ -1,4 +1,5 @@
-import { Download, Moon, Smartphone, Sun, SunMoon, Trash2, WifiOff } from 'lucide-react';
+import { Download, FlaskConical, Moon, Smartphone, Sun, SunMoon, Trash2, WifiOff } from 'lucide-react';
+import { setOpenAll, useOpenAll } from '../progress/openAll';
 import { resetProgress } from '../progress/store';
 import { PageHeader, toast, usePwa, useTheme, type ThemePref } from '../ui';
 
@@ -12,6 +13,7 @@ export function Settings() {
   const { pref, setPref } = useTheme();
   const { canInstall, installed, offlineReady, promptInstall } = usePwa();
   const ios = typeof navigator !== 'undefined' && /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const openAll = useOpenAll();
   const ThemeIcon = pref === 'dark' ? Moon : pref === 'light' ? Sun : SunMoon;
 
   return (
@@ -31,6 +33,22 @@ export function Settings() {
                 <button key={t.id} aria-pressed={pref === t.id} onClick={() => setPref(t.id)}>{t.label}</button>
               ))}
             </div>
+          </div>
+        </li>
+      </ul>
+
+      <div className="section-title"><h2>Lessons</h2></div>
+      <ul className="list">
+        <li>
+          <div className="list-row">
+            <FlaskConical className="row-icon" aria-hidden="true" />
+            <span className="grow">
+              <span className="title">Open all lessons</span>
+              <span className="sub">For trying things out. Every lesson and stage check opens, in any order. Your usual path is not changed.</span>
+            </span>
+            <label className="switch" aria-label="Open all lessons">
+              <input type="checkbox" role="switch" checked={openAll} onChange={(e) => setOpenAll(e.target.checked)} />
+            </label>
           </div>
         </li>
       </ul>
@@ -73,7 +91,7 @@ export function Settings() {
             <Trash2 className="row-icon" aria-hidden="true" />
             <span className="grow">
               <span className="title">Erase all progress</span>
-              <span className="sub">Deletes your practice history and checks on this device.</span>
+              <span className="sub">Deletes your practice history, finished lessons and checks on this device.</span>
             </span>
             <button
               className="danger"

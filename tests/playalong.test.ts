@@ -24,8 +24,9 @@ ${backing}
 body`;
 const stage = `---
 id: s1
-order: 1
+order: 0
 title: S
+principles: [a, b, c]
 checks: [{ id: c1, text: x, kind: manual }]
 ---
 `;

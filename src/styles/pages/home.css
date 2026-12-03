@@ -1,0 +1,28 @@
+/* Home: where you left off. */
+.page-header .actions { display: flex; align-items: center; }
+.home-hero { padding: var(--s-5); display: flex; flex-direction: column; gap: var(--s-3); margin: 0 0 var(--s-4); }
+.home-hero > * { margin: 0; }
+.hero-kicker { display: flex; align-items: center; gap: 6px; font-size: .78rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--text-3); }
+.hero-kicker svg { width: 16px; height: 16px; }
+.hero-title { font-size: 1.5rem; letter-spacing: -0.02em; line-height: 1.25; }
+.hero-sub { color: var(--text-2); line-height: 1.5; }
+.home-bar { height: 8px; }
+.home-hero .button.big { margin-top: var(--s-2); }
+.home-warm { display: flex; align-items: center; gap: var(--s-3); padding: var(--s-3) var(--s-4); margin: 0 0 var(--s-4); text-decoration: none; color: var(--text); }
+.home-warm .grow { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.home-warm .chev { width: 18px; height: 18px; color: var(--text-3); flex: none; }
+.home-tip { display: block; margin: 0 0 var(--s-4); text-decoration: none; }
+.home-tip:hover { color: var(--accent-text); filter: brightness(.97); }
+.home-progress { display: flex; flex-direction: column; gap: var(--s-3); margin: 0 0 var(--s-4); }
+.home-progress > * { margin: 0; }
+.home-progress .progress { height: 8px; }
+.up-label { margin: var(--s-2) 0 0; }
+.up-next { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s-2); }
+.up-next li { display: flex; align-items: center; gap: var(--s-2); color: var(--text-3); font-size: .95rem; }
+.up-next svg { width: 15px; height: 15px; flex: none; }
+.home-progress + .rules { margin-top: 0; }
+.streak { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: .92rem; color: var(--text-2); }
+.streak svg { width: 20px; height: 20px; color: var(--text-3); }
+.streak.on { color: var(--text); }
+.streak.on svg { color: var(--accent); fill: var(--accent-soft); }
+.page-header .streak { padding: 6px 12px; border-radius: var(--r-full); background: var(--surface-2); }

@@ -11,21 +11,17 @@ content/
   chords.json                chord shapes used by diagrams
   stages/
     00-setup.md              one file per stage (frontmatter = stage data, body = intro)
-    01-both-hands.md
-    02-first-chords.md
-    03-rhythm.md
-    04-lead-basics.md
-    05a-blues.md
-    05b-math-rock.md
+    01-....md                stages run in one straight line, by `order`
   lessons/
     00-setup/01-holding-the-guitar.md   one file per lesson
     ...
 src/
   content/       loading + parsing + types (import.meta.glob of content/**, ?raw)
   audio/         metronome scheduler, pitch detection (tuner), shared AudioContext
-  progress/      practice log, check passes, tempo rule, stage unlock (IndexedDB via idb-keyval)
-  components/    ChordDiagram (svguitar), Tab (monospace block), Timer, etc.
-  pages/         Today, Path, Lesson, Tools (Tuner, Metronome, Changes), Log
+  progress/      practice log, finished lessons, check passes, tempo rule, linear unlock and resume rules (IndexedDB via idb-keyval)
+  playalong/    backing tracks, drum patterns, and styles (src/playalong/styles.ts)
+  components/    ChordDiagram (svguitar), Tab (monospace block), Timer, Step, RecordBox, JamPicker, etc.
+  pages/         Home, Path, Lesson, Tools (Tuner, Metronome, Changes), Log, Settings
 tests/           vitest
 ```
 
@@ -35,13 +31,15 @@ tests/           vitest
 
 ```yaml
 ---
-id: stage-1                    # stage-0 .. stage-4, stage-5a, stage-5b
-order: 1
+id: stage-1
+order: 1                       # stages are one straight line: orders run 0, 1, 2, ... with no gaps
 title: Both hands
 weeks: "1-3"                   # rough guide at ~30 min/day
-branch: null                   # null, "blues", or "math-rock"
-requires: [stage-0]            # stage ids that must be passed first
 goal: One sentence on what you can do at the end of this stage.
+principles:                    # 3 to 6 short sentences: what this stage trains (shown on Path)
+  - Fret just behind the fret wire, with the fingertip.
+  - Play every note clean before you play it fast.
+  - Keep your hands relaxed.
 checks:                        # all must be passed on 2 different days
   - id: s1-spider-70
     text: Play the 1-2-3-4 exercise across all six strings in eighth notes at 70 bpm with no buzzing notes.
@@ -61,13 +59,16 @@ songs:                         # title + artist + why only. Never copy tabs or l
 Markdown body: short intro to the stage. Plain musician language. No tech terms, no metaphors.
 ```
 
+Older files may still have `branch` and `requires`. The parser ignores them. Only `order` matters.
+
 ### Lesson file (`content/lessons/NN-stage-slug/NN-slug.md`)
 
 ```yaml
 ---
 id: s1-spider                  # unique
 stage: stage-1
-order: 1
+order: 1                       # strict lesson order inside the stage: 1, 2, 3, ... with no gaps
+kind: lesson                   # lesson (default) | piece
 title: The 1-2-3-4 finger exercise
 summary: One sentence.
 exercises:
@@ -93,6 +94,22 @@ Markdown body: what this is, how to do it (numbered steps), common mistakes, wha
 Chord diagrams: write `[chord:G]` on its own line; the app renders it from chords.json.
 ```
 
+A `piece` is a fun, real piece of music that uses the stage's techniques (an original riff, a 12-bar blues, a short math-rock section). Each stage should have at least one (validate warns if not).
+
+An exercise can also have a `jam`: practice over a backing track in a style the player picks.
+
+```yaml
+    jam:
+      key: A                   # root note: C, C#, Db, D, ... B
+      mode: minor              # major | minor | dominant (dominant = blues/rock with 7th chords)
+      chords: [G, C]           # optional. If given, the track loops these (one bar each) instead of the style's own progression
+      styles: [blues-shuffle, rock]   # optional. Limit which styles are offered. Default: all that fit the mode
+```
+
+`chords` must be understood by `chordInfo` (src/playalong/theory.ts) but do not have to be in chords.json. The existing `backing` field works as before; an exercise with both offers the lesson's own track as "Lesson track" next to the styles. `practices` still lists the checks an exercise helps with.
+
+Validation (`validate`) also checks that stage orders run 0..N and lesson orders run 1..N inside each stage, that each stage has 3 to 6 principles, and that `kind`, `jam.key`, `jam.mode`, `jam.chords` and `jam.styles` are valid.
+
 ### `content/chords.json`
 
 ```json
@@ -105,21 +122,28 @@ Chord diagrams: write `[chord:G]` on its own line; the app renders it from chord
 
 ### `content/routine.md`
 
-Frontmatter lists the blocks (`id`, `name`, `minutes`, `minutesShort`) and `rules` (strings). Body explains the routine.
+Frontmatter lists the blocks (`id`, `name`, `minutes`, `minutesShort`; the parser needs `blocks`) and `rules` (strings). Home shows the rules in "Rules for practicing". Body explains the daily routine: warm up 5 minutes from a finished lesson, continue the current lesson step by step, then play along with the current piece or a style you like. There is a 15-minute version.
 
 ## App behavior
 
-- **Today**: builds the daily routine from the current stage: one exercise per block, chosen from the stage's lessons (warm-up rotates in older stages' warm-up/technique exercises). Each block has a countdown timer and a record field (bpm reached, change count, or done). Toggle 30/15 minutes.
-- **Path**: the stages in order. Locked until `requires` are passed. Each stage shows lessons, checks, songs.
-- **Lesson**: renders the Markdown, tab blocks, chord diagrams, and exercises with a "practice this" button that opens the metronome at the exercise's bpm.
+- **Home**: where you left off. "Continue" card with the stage ("Stage 3 of 10"), lesson title, "Step 2 of 4: name", a bar of the lesson's steps and a Continue button (`#/lesson/<id>?step=<exerciseId>`). First time: "Start with Stage 1: ...". After the last lesson of a stage: "Pass the stage checks" (links to `#/path?stage=<id>`). All stages passed: "You finished the path". Also: a small "Warm up first (5 min)" card (one warm-up from a finished lesson, rotating by day; hidden when no lesson is finished), a tip when a check of the current stage is still open after 14 days, "N of M lessons done" with the next two lessons dimmed and locked, and the collapsible "Rules for practicing". `#/today` redirects to Home.
+- **Path**: one strict line of stages. Each stage shows its goal, status (Passed / Current / Locked), "What this stage trains" (the principles), the numbered lessons (finished, current "Continue", or locked; pieces have a music icon and a "Piece" badge), then the checks, then songs. Only the current stage is expanded by default; `?stage=<id>` expands and scrolls to a stage. Checks stay locked ("Finish the lessons above first") until every lesson of the stage is finished. Locked lessons are not links.
+- **Lesson**: the Markdown body, then the exercises as numbered steps (accordion). Each step has the exercise card (with the style picker when the exercise has a `jam`), a timer, and the "Finished this step?" box that writes a log entry. `?step=<exerciseId>` opens and scrolls to a step; otherwise the first step without a log entry opens. Opening a lesson or step saves the place (`last`). "Finish lesson" is enabled when every step has a log entry; it marks the lesson finished and goes to the next lesson (or to the stage checks on Path after the last lesson of a stage). Previous/next follow path order across stages; next stays locked until this lesson is finished. A locked lesson shows a notice with a link to Home.
+- **Style picker** (`JamPicker`): on an exercise with `jam`, "Pick a backing track" chips (Lesson track first if the exercise also has `backing`, then the styles), the style's "sounds like" note, the chords, and the play-along panel for the generated track. The panel is keyed by style so changing style stops the old track. The last style per exercise is remembered in localStorage (`lg-style:<exerciseId>`).
 - **Tools**: tuner (mic, standard E, shows note + cents), metronome (bpm 30-250, time signatures 2/4-7/8 incl. 5/4 and 7/8, subdivisions, accent on beat 1, tap tempo), chord-change counter (60 s timer + tap count, pick two chords).
-- **Log**: practice history per day, best bpm per exercise, change counts over time.
+- **Log**: practice history per day, best bpm per exercise, change counts over time. Entries for exercises that no longer exist show as "Older exercise".
+- **Settings**: theme, "Open all lessons" (localStorage `lg-open-all`, default off; for trying things out: every lesson and check opens in any order), install, offline status, erase progress.
 
 ### Rules in code (`src/progress/`)
-- A check passes when recorded as met on 2 different calendar days.
-- A stage is passed when all its checks pass. Next stages unlock when all `requires` are passed.
+- Progress state: practice `entries`, check `passes`, `stageStarts`, `lessonsDone` (lesson id to date finished) and `last` (`{ lessonId, exerciseId?, at }`, where the user left off). Old saved data loads with defaults for the new fields. Store actions: `finishLesson`, `unfinishLesson`, `setLast`.
+- A step (exercise) is done when it has any log entry.
+- A check passes when recorded as met on 2 different calendar days. A stage is passed when all its checks pass.
+- The path is strictly linear. `pathOrder` sorts lessons by stage order, then lesson order. `stageUnlocked`: every earlier stage is passed (the first stage is always open). `lessonUnlocked`: its stage is open and every earlier lesson of the stage is finished (a passed stage can be revisited in any order). `stageChecksOpen`: every lesson of the stage is finished.
+- `resumePoint`: the lesson the user left (`last`) if it is open and not finished, otherwise the first open unfinished lesson of the current stage. The step is the first exercise without a log entry, else the last one. When every lesson of the stage is finished but its checks are not passed: the checks. Null when every stage is passed.
+- `warmupPick`: one warm-up exercise (technique exercises if none) from a finished lesson, rotating by day.
+- "Open all lessons" makes every lesson and the checks open.
 - Tempo rule: after 3 clean passes in a row at a bpm, suggest +5 bpm (never above the exercise target unless the user chooses).
-- If a stage's check is not passed 14 days after the stage was started, Today adds an extra technique block for that check's exercise.
+- If a stage's check is not passed 14 days after the stage was started, Home shows a tip linking to the exercise that practices it (`overdueChecks`).
 
 ### Audio
 - One shared `AudioContext`, created on first user tap.
@@ -147,6 +171,7 @@ Everything is generated in the browser or loaded from the user's own files. No c
     loop: true
   ```
   The app synthesizes drums (kick, snare, hi-hat from noise and oscillators), bass, and a soft chord pad with the Web Audio API and plays them at the exercise's bpm and time signature, using the same lookahead scheduler as the metronome. Volume per part, and a count-in of one bar.
+- **Styles from a `jam`.** `src/playalong/styles.ts` turns a `jam` (key, mode, optional chords) into a `Backing` plus time signature and tempo: `stylesFor(jam)`, `buildJamBacking(jam, styleId, exerciseBpm?)`, `STYLES`. Styles: `blues-shuffle` (12 bars, 4/4 shuffle, 80 bpm), `rock` (4/4, 100), `ballad` (half-time, 70), `waltz` (3/4, 90), `odd-5` (5/4, 90), `math-7` (7/8, 180 counted in eighth notes) and `drums-only` (no chords, no bass, no speed trainer). Each style has `fits` (the modes it has a progression for). Chords are spelled with flats for F, Bb, Eb, Ab, Db and their relative minors, with sharps otherwise. With `jam.chords` the style plays them in a loop, one bar each in every style (list the full form, e.g. 12 entries for a blues). The start tempo is the exercise's `bpm.start` and the speed-trainer target is `bpm.target`; both are doubled in x/8 styles because there the bpm counts eighth notes.
 - **Drum beats tool.** Tools gets a "Drums" tab: pick a pattern and time signature (incl. 5/4, 7/8 as 2+2+3 and 3+2+2), bpm, play.
 - **Song section looper.** Tools gets a "Song loop" tab: the user loads their own audio files (one full mix, or several parts such as guitar, bass, drums, other made with Demucs on their computer). Files stay on the device (IndexedDB). Waveform display, set loop start/end, speed 50-100% with pitch kept (`HTMLMediaElement.preservesPitch`, or Web Audio with a simple time-stretch), mute/solo per part so the guitar part can be muted.
 - **Speed trainer.** In the looper and in backing tracks: start at a chosen speed; each time the user marks a pass as clean, count it; after 3 clean passes in a row raise speed by 5% (looper) or 5 bpm (backing), up to the target. Same rule as `tempoAdvice`.

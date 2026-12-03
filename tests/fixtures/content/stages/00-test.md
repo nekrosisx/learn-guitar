@@ -3,8 +3,10 @@ id: stage-0
 order: 0
 title: Setup
 weeks: "1"
-branch: null
-requires: []
+principles:
+  - Keep your hands relaxed.
+  - Tune before you play.
+  - Slow is clean.
 goal: Be ready to play.
 checks:
   - id: s0-tune

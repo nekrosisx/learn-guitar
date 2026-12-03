@@ -3,6 +3,7 @@ import type { Exercise } from '../content';
 import { href } from '../router';
 import { ChordDiagram } from './ChordDiagram';
 import { Markdown } from './Markdown';
+import { JamPicker } from './JamPicker';
 import { PlayAlong } from './PlayAlong';
 import { Tab } from './Tab';
 import { ListenPanel } from '../listen/ui/ListenPanel';
@@ -39,7 +40,12 @@ export function ExerciseCard({ ex, bpm, children }: { ex: Exercise; bpm?: number
       {!ex.bpm && ex.block === 'changes' && ex.chords.length >= 2 && (
         <a className="button primary ex-cta" href={href('tools/changes', { a: ex.chords[0], b: ex.chords[1] })}><Play aria-hidden="true" />Practice this</a>
       )}
-      {ex.backing && (
+      {ex.jam && (
+        <div className="ex-section">
+          <JamPicker ex={ex} bpm={bpm} />
+        </div>
+      )}
+      {ex.backing && !ex.jam && (
         <div className="ex-section">
           <PlayAlong backing={ex.backing} timeSignature={ex.timeSignature ?? '4/4'} startBpm={bpm ?? ex.bpm?.start ?? 80} targetBpm={ex.bpm?.target} />
         </div>

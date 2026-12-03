@@ -20,7 +20,7 @@ async function persist() {
 export async function loadProgress() {
   try {
     const saved = await get<ProgressState>(KEY);
-    if (saved) state = { ...EMPTY_STATE, ...saved };
+    if (saved) state = { ...EMPTY_STATE, ...saved, lessonsDone: saved.lessonsDone ?? {}, last: saved.last ?? null };
   } catch {
     /* ignore */
   }
@@ -69,6 +69,25 @@ export function removePass(checkId: string, date: string) {
 export function markStageStarted(stageId: string, date = today()) {
   if (state.stageStarts[stageId]) return;
   update((s) => ({ ...s, stageStarts: { ...s.stageStarts, [stageId]: date } }));
+}
+
+export function finishLesson(lessonId: string, date = today()) {
+  update((s) => (s.lessonsDone[lessonId] ? s : { ...s, lessonsDone: { ...s.lessonsDone, [lessonId]: date } }));
+}
+
+export function unfinishLesson(lessonId: string) {
+  update((s) => {
+    if (!s.lessonsDone[lessonId]) return s;
+    const { [lessonId]: _gone, ...rest } = s.lessonsDone;
+    return { ...s, lessonsDone: rest };
+  });
+}
+
+/** Remember where the user is. Does nothing when it is already the saved place. */
+export function setLast(lessonId: string, exerciseId?: string) {
+  const l = state.last;
+  if (l && l.lessonId === lessonId && l.exerciseId === exerciseId) return;
+  update((s) => ({ ...s, last: { lessonId, exerciseId, at: Date.now() } }));
 }
 
 export async function resetProgress() {
