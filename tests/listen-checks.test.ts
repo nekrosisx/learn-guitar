@@ -5,9 +5,11 @@ import { parseTab } from '../src/listen/tab';
 
 describe('tempo checks that can be run by the app', () => {
   const tempo = content.stages.flatMap((s) => s.checks.filter((c) => c.kind === 'tempo'));
-  it('every tempo check has an exercise with a tab at the same subdivision', () => {
-    expect(tempo.length).toBeGreaterThan(0);
-    for (const c of tempo) {
+  // Strumming checks have no single-note tab, so only checks in the map can be run by the app.
+  it('every mapped tempo check has an exercise with a tab at the same subdivision', () => {
+    const mapped = tempo.filter((c) => CHECK_EXERCISE[c.id]);
+    expect(mapped.length).toBeGreaterThan(5);
+    for (const c of mapped) {
       const ex = exerciseForCheck(c);
       expect(ex, c.id).not.toBeNull();
       expect(ex!.subdivision, c.id).toBe(c.subdivision);

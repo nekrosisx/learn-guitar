@@ -5,55 +5,38 @@ blocks:
     minutes: 5
     minutesShort: 5
   - id: technique
-    name: Technique
-    minutes: 8
+    name: Current lesson
+    minutes: 15
     minutesShort: 5
-  - id: changes
-    name: Chord changes
-    minutes: 5
-    minutesShort: 0
-  - id: rhythm
-    name: Rhythm
-    minutes: 5
-    minutesShort: 0
   - id: song
-    name: Song
-    minutes: 7
+    name: Play along
+    minutes: 10
     minutesShort: 5
 rules:
   - Start slow. Raise the tempo by 5 bpm only after three clean passes in a row.
-  - Log the tempo and chord-change counts every day so progress is visible.
-  - If a check is not passed after two weeks, the stage adds extra drills for the part that is failing.
-  - Stop a drill when your hand hurts. Shake out your hands and carry on with the next block.
+  - Finish a lesson before you move on. The next lesson opens when you finish it.
+  - Mark each step as done so your tempo and chord-change counts show up in the Log.
+  - If a stage check is still not passed after two weeks, spend a few extra minutes on the exercise that practices it.
+  - Stop when your hand hurts. Shake out your hands and carry on after a short break.
   - Play every exercise at a tempo where you can keep it clean. Clean and slow beats fast and sloppy.
 ---
 # Daily routine
 
-Thirty minutes a day. Five blocks. Do them in this order, every day you practice.
+Practice a little every day. Short and regular beats long and rare.
 
-## The five blocks
+## Each day
 
-1. **Warm-up (5 min).** The 1-2-3-4 finger exercise, slow and clean. In later stages, older drills are mixed in so you do not forget them.
-2. **Technique (8 min).** The main drill of your current stage. Use a metronome.
-3. **Chord changes (5 min).** Change between two chords for one minute. Count the clean changes. Write the count down.
-4. **Rhythm (5 min).** Strumming or riff work with a metronome or a drum beat.
-5. **Song (7 min).** The current song. Play one section at a time, then the whole song.
+1. **Warm up for 5 minutes.** Open Home. It suggests one warm-up from a lesson you already finished. Play it slowly and clean.
+2. **Continue your current lesson.** Press Continue on Home. Work through the steps one at a time. Start the timer for each step, play, then mark the step as done and write down the tempo you reached or the number of chord changes you counted.
+3. **Play along.** Finish with the current piece, or pick a backing track in a style you like and play over it. This is the fun part. Use the chords and the scale from the lesson, and keep it relaxed.
 
 ## The 15-minute version
 
-On a short day, do three blocks at 5 minutes each: warm-up, technique and song. Skip chord changes and rhythm.
+On a short day, do three blocks of 5 minutes each: the warm-up, one step of your current lesson, and a play-along.
 
-## How to use it
+## When you finish a lesson
 
-1. Open Today. The app picks one exercise for each block from your current stage.
-2. Set the metronome to the start tempo given in the exercise.
-3. Play the exercise. If you play it clean three times in a row, add 5 bpm.
-4. When the block time is up, write down the tempo you reached or the change count.
-5. Move to the next block. Take a few seconds to shake out your hands between blocks.
-
-## Before stage 1
-
-In stage 0 you have no chords and no tempo work yet. Use the time to tune, learn the string names and read tab and chord diagrams. The five blocks start in stage 1.
+Press Finish lesson. It opens when every step has been marked as done. After the last lesson of a stage, the stage checks open. Pass each check on two different days to move on to the next stage.
 
 ## What counts as clean
 

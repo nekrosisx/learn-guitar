@@ -118,3 +118,9 @@ button.sl-play svg { width: 24px; height: 24px; }
 .part-row .name { flex: 1; min-width: 80px; overflow-wrap: anywhere; font-weight: 550; }
 .part-row button { min-height: 44px; }
 .part-row button[aria-pressed=true] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+
+/* ---------- Style picker (jam) ---------- */
+.jam .segmented { margin: var(--s-1) 0 var(--s-2); }
+.jam-note { margin: var(--s-1) 0 0; }
+.jam-chords { margin: var(--s-1) 0 0; font-size: .9rem; font-weight: 600; color: var(--text-2); letter-spacing: .02em; }
+.jam .playalong { margin-top: var(--s-3); }

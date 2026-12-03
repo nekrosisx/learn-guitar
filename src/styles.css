@@ -3,7 +3,8 @@
 @import './styles/base.css';
 @import './styles/components.css';
 @import './styles/shell.css';
-@import './styles/pages/today.css';
+@import './styles/pages/home.css';
+@import './styles/pages/exercise.css';
 @import './styles/pages/path.css';
 @import './styles/pages/tools.css';
 @import './styles/pages/playalong.css';

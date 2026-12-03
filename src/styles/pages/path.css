@@ -134,3 +134,29 @@ pre.tab { font: 14px/1.35 var(--mono); background: var(--surface-2); border: 1px
   .lesson-nav .next { text-align: left; }
   .lesson-nav .next > span { align-items: flex-start; }
 }
+
+/* ---------- Linear path additions ---------- */
+.stage-goal-line { color: var(--text-2); font-size: .9rem; line-height: 1.4; }
+.principles { margin: 0; padding-left: 1.2rem; color: var(--text); }
+.principles li { padding: 2px 0; }
+.principles li::marker { color: var(--text-3); }
+.list-row.is-locked { opacity: .6; cursor: default; }
+.list-row.is-now { background: var(--accent-soft); }
+a.list-row.is-now:hover { background: var(--accent-soft); }
+.lesson-num.done { background: var(--good-soft); color: var(--good); }
+.lesson-num.done svg { width: 15px; height: 15px; stroke-width: 3; }
+.lesson-num.now { background: var(--accent); color: var(--on-accent); }
+.piece-icon { width: 16px; height: 16px; color: var(--accent-text); vertical-align: -2px; margin-right: 6px; }
+.piece-badge { margin-left: var(--s-2); background: var(--accent-soft); color: var(--accent-text); }
+.check-card.is-locked { opacity: .65; }
+.stage-content > .tip { margin-top: var(--s-4); margin-bottom: 0; }
+.stage-content h3 + .tip { margin-top: 0; margin-bottom: var(--s-3); }
+.lesson-locked { display: flex; gap: var(--s-3); align-items: flex-start; }
+.lesson-locked svg { width: 20px; height: 20px; flex: none; margin-top: 2px; }
+.lesson-pos-text .piece-badge { margin-left: var(--s-2); }
+.lesson-exercises .steps { margin-top: var(--s-3); }
+.finish-card { margin: var(--s-8) 0 0; display: flex; flex-direction: column; gap: var(--s-2); }
+.finish-card .meta { margin: 0; text-align: center; }
+.finish-card .row { margin: 0; }
+.lesson-nav { margin-top: var(--s-6); }
+.lesson-nav .nav-card.is-locked { opacity: .6; }

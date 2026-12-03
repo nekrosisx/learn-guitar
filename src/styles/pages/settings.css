@@ -5,3 +5,4 @@
 .list-row .sub { margin-top: 2px; }
 .list-row > button { flex: none; }
 @media (max-width: 420px) { .list-row > .badge { display: none; } }
+.list-row > label.switch { margin: 0; min-height: 0; flex: none; }

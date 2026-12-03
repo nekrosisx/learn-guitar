@@ -1,56 +1,80 @@
 ---
-id: s0-chord-diagrams
+id: s0-diagrams
 stage: stage-0
 order: 6
-title: Reading chord diagrams
-summary: Read chord diagrams to know where each finger goes.
+title: "Reading chord diagrams"
+summary: "Read a chord diagram to know where each finger goes."
+kind: lesson
 exercises:
-  - id: s0-chord-diagrams-ex1
-    name: Read the diagram
+  - id: s0-diagrams-ex1
+    name: "Read and place Em"
+    block: technique
+    minutes: 4
+    chords: [Em]
+    instructions: |
+      1. Look at the Em diagram. Say which strings have dots, which fret each dot is on, and which finger it needs.
+      2. Say which strings are open.
+      3. Place the fingers on the neck. Do not strum yet.
+      4. Pick each string one at a time. Each one should ring clear.
+  - id: s0-diagrams-ex2
+    name: "Read and place A and E"
     block: technique
     minutes: 5
-    instructions: >
-      Look at each diagram. Say aloud which string and fret each dot is on, and which finger it needs.
-      Say which strings are open and which are not played. Then place the fingers on the guitar without strumming.
-      Check each string one by one. Do this for Em and A.
-    chords: [Em, A]
+    chords: [A, E]
+    instructions: |
+      1. Read the A diagram. Find the string with an X. Say which strings you play.
+      2. Place the fingers. Pick each string one at a time. Fix any string that does not ring.
+      3. Do the same with E.
+      4. Do not change between them yet. Place one chord, check it, lift your hand, then place the other.
+  - id: s0-diagrams-ex3
+    name: "Read two new chords"
+    block: technique
+    minutes: 5
+    chords: [Am, D]
+    instructions: |
+      1. Read the Am diagram. Place the fingers. Check each string.
+      2. Read the D diagram. Place the fingers. Check each string.
+      3. Compare Am with A and Em. Say which fingers are in the same place and which moved.
+      4. Put your hand down on each chord three times in a row, checking each string every time.
 ---
-# Reading chord diagrams
-
 ## What it is
 
-A chord diagram shows the neck standing upright, seen from the front. The vertical lines are the strings. The thick line at the top is the nut.
+A chord diagram shows the neck standing upright, seen from the front. The vertical lines are the strings. The left line is the low E. The right line is the high e. The horizontal lines are the frets.
 
-- Left line is the 6th string (low E). Right line is the 1st string (high e).
-- Horizontal lines are the frets.
-- A dot shows where to press. A number on the dot is the finger: 1 first, 2 second, 3 third, 4 fourth.
-- An open circle above the string means play it open.
-- An X above the string means do not play it.
-- A bar across several strings is a barre. It is one finger pressing several strings.
+- A dot shows where to press. The number on the dot is the finger: 1 is the index finger, 4 is the little finger.
+- An open circle above a string means play it open.
+- An X above a string means do not play it.
+- A bar across several strings is a barre. One finger presses all of them.
 
 [chord:Em]
 
-This is Em. Second finger on the 5th string 2nd fret. Third finger on the 4th string 2nd fret. All other strings are open.
+This is Em. Finger 2 is on the A string, fret 2. Finger 3 is on the D string, fret 2. The other strings are open.
 
 [chord:A]
 
-This is A. Fingers 1, 2 and 3 on the 2nd fret of the 4th, 3rd and 2nd strings. The 5th and 1st strings are open. The 6th string is not played.
+This is A. Fingers 1, 2 and 3 are on fret 2 of the D, G and B strings. The A string and the high e are open. The low E has an X: do not play it.
+
+## Why it matters
+
+Chords come in stage 2. A clear picture of the diagram now means you can place a new chord quickly.
 
 ## How to do it
 
-1. Find the X and the circle marks above the strings.
-2. Find the dots. Read the fret and the string.
-3. Read the finger numbers.
-4. Put the fingers down just behind the frets.
-5. Pluck each string one at a time. Each should ring clear.
+1. Find the X marks and open circles above the strings.
+2. Find each dot. Read its string and fret.
+3. Read the finger number on each dot.
+4. Put the fingertips down just behind the frets, all at the same time.
+5. Pick each string one at a time. Each should ring.
 
 ## Common mistakes
 
 - Pressing with the flat of the finger. Use the fingertip.
-- Touching a nearby string with a finger so it does not ring.
-- Hitting the strings with an X.
+- Touching a nearby string so it does not ring.
+- Playing a string that has an X.
+- Putting the fingers down one by one.
 
-## How to tell it is right
+## How to tell it is clean
 
-- You can look at a diagram and place your fingers without trying to remember.
+- You read a diagram and place the fingers with no guessing.
 - Every string that should ring does ring.
+- You do not play any string marked with an X.

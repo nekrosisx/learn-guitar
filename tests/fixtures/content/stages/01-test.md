@@ -3,8 +3,12 @@ id: stage-1
 order: 1
 title: Both hands
 weeks: "1-3"
-branch: null
+branch: blues
 requires: [stage-0]
+principles:
+  - Play every note clean.
+  - Stay in time with the click.
+  - Raise the tempo only when it is easy.
 goal: Play cleanly.
 checks:
   - id: s1-spider-70

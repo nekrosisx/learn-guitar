@@ -4,12 +4,12 @@ import {
   EMPTY_STATE, LogEntry, ProgressState, checkPassed, cleanStreak, currentStage, daysBetween, overdueChecks, shiftDate, stagePassed, stageUnlocked, streakDays, tempoAdvice,
 } from '../src/progress/rules';
 
-const stage = (id: string, order: number, requires: string[], checks: string[]): Stage => ({
-  id, order, title: id, weeks: '', branch: null, requires, goal: '', songs: [], body: '', file: id,
+const stage = (id: string, order: number, checks: string[]): Stage => ({
+  id, order, title: id, weeks: '', goal: '', principles: [], songs: [], body: '', file: id,
   checks: checks.map((c) => ({ id: c, text: c, kind: 'manual' as const })),
 });
-const s0 = stage('stage-0', 0, [], ['a']);
-const s1 = stage('stage-1', 1, ['stage-0'], ['b', 'c']);
+const s0 = stage('stage-0', 0, ['a']);
+const s1 = stage('stage-1', 1, ['b', 'c']);
 const stages = [s0, s1];
 
 let t = 0;
@@ -68,7 +68,7 @@ describe('tempo rule', () => {
   });
 });
 
-describe('extra block after 14 days', () => {
+describe('checks taking longer than 14 days', () => {
   const base: ProgressState = { ...EMPTY_STATE, stageStarts: { 'stage-1': '2026-03-01' } };
   it('not before 14 days', () => {
     expect(overdueChecks(s1, base, '2026-03-14')).toHaveLength(0);

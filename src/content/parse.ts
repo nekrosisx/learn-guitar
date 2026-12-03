@@ -1,5 +1,5 @@
 import YAML from 'yaml';
-import type { Backing, Chords, Content, Exercise, Lesson, Routine, Stage } from './types';
+import type { Backing, Chords, Jam, Content, Exercise, Lesson, Routine, Stage } from './types';
 
 export interface Split {
   data: Record<string, unknown>;
@@ -58,9 +58,8 @@ export function toStage(data: Record<string, unknown>, body: string, file: strin
     order: num(data.order),
     title: str(data.title),
     weeks: str(data.weeks),
-    branch: data.branch ? str(data.branch) : null,
-    requires: arr(data.requires).map((x) => str(x)),
     goal: str(data.goal),
+    principles: arr(data.principles).map((x) => str(x)).filter(Boolean),
     checks,
     songs: arr<Record<string, unknown>>(data.songs).map((s) => ({
       title: str(s.title),
@@ -85,6 +84,20 @@ export function toBacking(v: unknown): Backing | undefined {
   };
 }
 
+/** Keeps the raw values; validate() reports bad ones. */
+export function toJam(v: unknown): Jam | undefined {
+  if (!v || typeof v !== 'object') return undefined;
+  const j = v as Record<string, unknown>;
+  const chords = Array.isArray(j.chords) ? arr(j.chords).map((x) => str(x)).filter(Boolean) : [];
+  const styles = Array.isArray(j.styles) ? arr(j.styles).map((x) => str(x)).filter(Boolean) : [];
+  return {
+    key: str(j.key),
+    mode: str(j.mode) as Jam['mode'],
+    chords: chords.length ? chords : undefined,
+    styles: styles.length ? styles : undefined,
+  };
+}
+
 export function toLesson(data: Record<string, unknown>, body: string, file: string): Lesson {
   need(data, ['id', 'stage', 'order', 'title'], file);
   const exercises: Exercise[] = arr<Record<string, unknown>>(data.exercises).map((e, i) => {
@@ -103,12 +116,14 @@ export function toLesson(data: Record<string, unknown>, body: string, file: stri
       tab: e.tab ? String(e.tab).replace(/\s+$/, '') : undefined,
       practices: arr(e.practices ?? e.practises ?? e.checks).map((x) => str(x)),
       backing: toBacking(e.backing),
+      jam: toJam(e.jam),
     };
   });
   return {
     id: str(data.id),
     stage: str(data.stage),
     order: num(data.order),
+    kind: str(data.kind, 'lesson') as Lesson['kind'],
     title: str(data.title),
     summary: str(data.summary),
     exercises,

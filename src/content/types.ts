@@ -22,9 +22,9 @@ export interface Stage {
   order: number;
   title: string;
   weeks: string;
-  branch: string | null;
-  requires: string[];
   goal: string;
+  /** 3-6 short sentences: the core principles this stage trains. */
+  principles: string[];
   checks: Check[];
   songs: Song[];
   body: string;
@@ -44,6 +44,16 @@ export interface Backing {
   loop: boolean;
 }
 
+export type Mode = 'major' | 'minor' | 'dominant';
+
+/** Practice over a backing track in a style the user picks. See src/playalong/styles.ts. */
+export interface Jam {
+  key: string; // root note: C, C#, Db, ... B
+  mode: Mode;
+  chords?: string[]; // if given, the track loops these instead of the style's progression
+  styles?: string[]; // limit which styles are offered
+}
+
 export interface Exercise {
   id: string;
   name: string;
@@ -58,12 +68,17 @@ export interface Exercise {
   /** ids of checks this exercise helps with (optional) */
   practices?: string[];
   backing?: Backing;
+  jam?: Jam;
 }
+
+export type LessonKind = 'lesson' | 'piece';
 
 export interface Lesson {
   id: string;
   stage: string;
   order: number;
+  /** A piece is a real piece of music that uses the stage's techniques. */
+  kind: LessonKind;
   title: string;
   summary: string;
   exercises: Exercise[];

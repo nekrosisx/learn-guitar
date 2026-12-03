@@ -1,0 +1,94 @@
+/* Exercise cards, steps, timer, record box, rules. Shared by Lesson and Home. */
+/* Rules */
+.rules { padding: 0; }
+.rules summary { display: flex; align-items: center; gap: var(--s-3); min-height: 56px; padding: 8px var(--s-4); }
+.rules-icon { width: 32px; height: 32px; border-radius: var(--r-sm); background: var(--accent-soft); color: var(--accent-text); display: grid; place-items: center; flex: none; }
+.rules-icon svg { width: 18px; height: 18px; }
+.rules-title { flex: 1; font-weight: 600; }
+.rules-chev { width: 18px; height: 18px; color: var(--text-3); transition: transform var(--dur-2) var(--ease); }
+.rules[open] .rules-chev { transform: rotate(180deg); }
+.rules ul { margin: 0; padding: 0 var(--s-4) var(--s-4) calc(var(--s-4) + 1.2rem); color: var(--text-2); font-size: .92rem; }
+.rules li { padding: 3px 0; }
+
+/* Steps */
+.steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s-3); min-width: 0; }
+.step { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); box-shadow: var(--shadow-1); min-width: 0; transition: border-color var(--dur-2) var(--ease), box-shadow var(--dur-2) var(--ease); }
+.step.open { border-color: var(--border-strong); box-shadow: var(--shadow-2); }
+.step-head { width: 100%; min-height: 68px; padding: 12px var(--s-4); gap: var(--s-3); justify-content: flex-start; text-align: left; background: transparent; border: 0; box-shadow: none; border-radius: var(--r-lg); font-weight: inherit; }
+.step-head:hover { background: var(--surface-2); }
+.step-head:active { transform: none; }
+.step-dot { width: 32px; height: 32px; border-radius: 50%; flex: none; display: grid; place-items: center; font-weight: 700; font-size: .9rem; background: var(--surface-2); color: var(--text-2); border: 1px solid var(--border-strong); font-variant-numeric: tabular-nums; }
+.step.open .step-dot { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.step.done-step .step-dot { background: var(--good-soft); border-color: transparent; color: var(--good); }
+.step-dot svg { width: 18px; height: 18px; stroke-width: 2.5; }
+.step-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.step-block { font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--text-3); }
+.step-name { font-weight: 600; font-size: 1rem; line-height: 1.3; color: var(--text); }
+.step.done-step .step-name { color: var(--text-2); }
+.step-min { color: var(--text-2); font-size: .85rem; font-weight: 550; flex: none; }
+.step-chev { color: var(--text-3); transition: transform var(--dur-3) var(--ease); }
+.step.open .step-chev { transform: rotate(180deg); }
+.step-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--dur-3) var(--ease); }
+.step.open .step-body { grid-template-rows: 1fr; }
+.step-inner { overflow: hidden; min-height: 0; visibility: hidden; transition: visibility 0s linear var(--dur-3); padding: 0 var(--s-4); }
+.step.open .step-inner { visibility: visible; transition-delay: 0s; padding-bottom: var(--s-4); }
+.step-inner > .tip { margin-top: 0; }
+.step .exercise { border: 0; box-shadow: none; padding: 0; margin: 0; background: transparent; }
+.step .ex-title { display: none; }
+.step .chip-min { display: none; }
+.step .chips:not(:has(.chip:not(.chip-min))) { display: none; }
+
+/* Exercise card */
+.exercise { display: flex; flex-direction: column; gap: var(--s-3); }
+.exercise > * { margin: 0; }
+.ex-title { font-size: 1.15rem; margin: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: var(--r-full); background: var(--surface-2); color: var(--text-2); font-size: .8rem; font-weight: 550; font-variant-numeric: tabular-nums; }
+.chip svg { width: 14px; height: 14px; color: var(--text-3); }
+.ex-text { color: var(--text); }
+.ex-text > :last-child { margin-bottom: 0; }
+.ex-text p, .ex-text ul, .ex-text ol { margin-bottom: var(--s-2); }
+.chord-row { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+.ex-cta { align-self: flex-start; }
+@media (max-width: 600px) { .ex-cta { align-self: stretch; } }
+.ex-section { border-top: 1px solid var(--border); padding-top: var(--s-3); }
+.ex-label { font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--text-3); margin-bottom: var(--s-2); }
+.ex-section > .card { margin: 0; }
+.ex-extra { display: flex; flex-direction: column; gap: var(--s-4); border-top: 0; padding-top: 0; }
+.ex-extra > * { margin: 0; }
+.lesson-link { text-align: center; }
+
+/* Timer */
+.timer { background: var(--surface-2); border-radius: var(--r-lg); padding: var(--s-3) var(--s-4) var(--s-4); display: flex; flex-direction: column; gap: var(--s-3); }
+.timer-main { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); }
+.timer-read { display: flex; flex-direction: column; min-width: 0; }
+.timer .time { font: 700 2.6rem/1.1 var(--font); font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
+.timer-label { font-size: .85rem; color: var(--text-2); display: inline-flex; align-items: center; gap: 6px; }
+.timer-label svg { width: 16px; height: 16px; }
+.timer-actions { display: flex; gap: var(--s-2); align-items: center; }
+.timer-actions .primary.icon { width: 56px; min-height: 56px; border-radius: 50%; }
+.timer-actions .primary.icon svg { width: 24px; height: 24px; }
+.timer .progress { height: 4px; background: var(--surface-3); }
+.timer.running .time { color: var(--accent-text); }
+.timer.over .time { color: var(--good); }
+.timer.over .timer-label { color: var(--good); font-weight: 650; }
+.timer.over .progress > i { background: var(--good); }
+
+/* Record */
+.record { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: var(--s-4); display: flex; flex-direction: column; gap: var(--s-2); }
+.record h4 { margin: 0; font-size: 1rem; }
+.record .tip { margin: 0; }
+.record-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--s-3); }
+.record label { margin: 0; }
+.record label.switch { margin: 0; border-top: 1px solid var(--border); padding-top: 4px; }
+.record > button { align-self: flex-start; min-width: 140px; }
+@media (max-width: 600px) { .record > button { align-self: stretch; } }
+.record-q { display: flex; flex-direction: column; gap: 6px; margin: 0; font-size: .9rem; font-weight: 550; color: var(--text-2); }
+.record-q .segmented { margin: 0; max-width: 260px; }
+.record-q input { max-width: 160px; margin: 0; }
+.mini-stepper { display: flex; align-items: center; gap: var(--s-3); }
+.mini-stepper b { font-size: 1.4rem; color: var(--text); min-width: 5ch; text-align: center; }
+.mini-stepper b small { font-size: .8rem; color: var(--text-2); font-weight: 500; }
+.record .meta { margin: 0; }
+.record-done { flex-direction: row !important; align-items: center; justify-content: space-between; background: var(--good-soft) !important; border-color: transparent !important; }
+.record.record-done > button { min-width: 0; align-self: center; }
