@@ -6,11 +6,9 @@ A free app for learning electric guitar from the ground up.
 
 Everything is in standard E tuning for now. Styles that need other tunings come later.
 
-1. **Lesson path.** Basics first: how to sit and hold the guitar, tuning, picking hand, fretting hand, and muting strings you aren't playing. Then power chords, open chords, alternate picking, and playing in time. After that, two branches:
-   - **Blues:** pentatonic scale, bends, vibrato, the 12-bar form.
-   - **Math rock:** clean fingerpicking, tapping, harmonics, odd time signatures.
+1. **Lesson path.** One straight path, in order of how hard each skill is. It starts with how to sit and hold the guitar, tuning, fretting, picking and muting, then open chords, rhythm, power chords, the notes on the neck, barre chords, lead playing, and finally fingerstyle, tapping and odd meters. Blues and math rock are not side branches: their pieces sit inside the stages where their techniques are taught. Each stage is built from researched core principles (docs/core-principles.md) and ends with real pieces to play over a backing track.
 
-   Each lesson ends with a short check before moving on. Later additions: metal and other styles that use different tunings.
+   Each stage ends with checks to pass before moving on. Later additions: metal and other styles that use different tunings.
 2. **The app.** Follows the lesson path. Includes a tuner, metronome, chord-change timer, and a practice log. Runs in a browser on phone or laptop.
 3. **Play-alongs.** Practice with music instead of a click.
    - A backing track for each lesson, in the lesson's key and at a set tempo.
@@ -25,43 +23,40 @@ Everything is in standard E tuning for now. Styles that need other tunings come 
 
 ### Stages
 
-Each stage lists what you practice and the check you must pass before moving on. Pass the check on two different days to count it. Times are rough guides for about 30 minutes a day.
+The full lesson list is in docs/CURRICULUM.md. Each stage has lessons in a fixed order, then checks. Pass each check on two different days to open the next stage. Times are rough guides for about 30 minutes a day.
 
-| Stage | What you practice | Check to move on |
+| # | Stage | About |
 |---|---|---|
-| 0. Setup (week 1) | Sitting and holding the guitar, holding the pick, tuning with a tuner, string names, reading tab and chord diagrams | Tune all six strings in under 2 minutes. Name every open string. |
-| 1. Both hands (weeks 1 to 3) | 1-2-3-4 finger exercise on every string, alternate picking (down-up) on one string, muting with the fretting hand, short single-note riffs | 1-2-3-4 across all strings in eighth notes at 70 bpm, with no buzzing notes. |
-| 2. First chords (weeks 3 to 6) | Power chords with the root on the 6th and 5th strings. Open chords E, A, D, Em, Am, G, C. One-minute chord changes. Down strums in time. | 30 clean changes in one minute for each common pair (for example G to C, Em to D). A power-chord riff at 90 bpm. |
-| 3. Rhythm (weeks 6 to 10) | Down-up strumming in eighth notes, four basic strum patterns, counting out loud, palm muting, muting between chords, small F chord, first barre chords (F, Bm) | Play one full song start to finish with a backing track, without stopping. |
-| 4. Single notes and lead basics (weeks 10 to 14) | Minor pentatonic scale (first position), hammer-ons, pull-offs, slides, bends to the correct pitch, vibrato | Pentatonic up and down in eighth notes at 80 bpm. Half-step and whole-step bends that match the target note on a tuner. |
-| 5a. Blues | 12-bar shuffle in A and E, the other four pentatonic positions, classic blues licks, playing a short solo over a 12-bar backing track | Play rhythm through a 12-bar backing track, then solo over it for 3 rounds. |
-| 5b. Math rock | Fingerpicking patterns, natural harmonics (12th, 7th, 5th frets), two-hand tapping, maj7 and add9 chord shapes, counting and playing in 5/4 and 7/8 | Play a tapping pattern in time at the target tempo. Play one section of a math rock song, in time, with a drum track. |
+| 0 | Setup and first sounds | 1 week |
+| 1 | Fretting and picking | 2 to 3 weeks |
+| 2 | Open chords | 3 to 4 weeks |
+| 3 | Rhythm and strumming | 3 weeks |
+| 4 | Power chords and riffs | 3 weeks |
+| 5 | Know the neck and hear it | 3 weeks |
+| 6 | Barre chords and chord colors | 4 weeks |
+| 7 | Lead basics | 4 weeks |
+| 8 | Lead across the neck | 5 weeks |
+| 9 | Fingerstyle, tapping and odd meters | 5 to 6 weeks |
 
-Songs: each stage has a short list of songs in standard tuning that use only the skills learned so far. Your own songs, such as the Ichika Nito song you're learning now, can be added to the stage they fit.
+Pieces: every stage has at least one piece, an original riff, progression or solo that uses the stage's skills. You pick the backing track style: blues shuffle, rock, slow ballad, waltz, 5/4, math rock 7/8, or drums only. Each stage also lists well-known songs that use the same skills. Your own songs, such as the Ichika Nito song you're learning now, can be added to the stage they fit.
 
-### Daily routine (30 minutes)
+### Daily practice (30 minutes)
 
-| Block | Time | What |
-|---|---|---|
-| Warm-up | 5 min | 1-2-3-4 finger exercise, slow and clean. Later stages rotate in older drills so they aren't forgotten. |
-| Technique | 8 min | The current stage's main drill, with a metronome. |
-| Chord changes | 5 min | One-minute changes on two chord pairs. Write down the count. |
-| Rhythm | 5 min | Strumming or riff work with a metronome or drum beat. |
-| Song | 7 min | The current song, one section at a time, then the whole thing. |
-
-A 15-minute version keeps warm-up, technique, and song at 5 minutes each.
+1. Warm up for 5 minutes with an exercise from a lesson you already finished. Home suggests one.
+2. Continue the current lesson, step by step, with the timer and the metronome.
+3. Play along with the current piece, or a style you like.
 
 Rules:
 - Start slow. Raise the tempo by 5 bpm only after three clean passes in a row.
 - Log the tempo and chord-change counts every day so progress is visible.
-- If a check isn't passed after two weeks, the stage adds extra drills for the part that is failing.
+- If a check isn't passed after two weeks, Home points you to the exercise that trains it.
 
 ## Build order
 
 What gets made, in order, and what you can practice with after each step.
 
 1. **Lesson content (written first).** All the stages, exercises, checks, and the daily routine as text, plus chord and tab diagrams. *You can start practicing right away using it with any free tuner and metronome.*
-2. **App, first version.** Shows today's routine with a timer for each block, plus the lesson pages, tuner, metronome, chord-change counter, and practice log. *You practice daily inside the app, and it tracks your progress.*
+2. **App, first version.** Home shows where you left off; lessons have a timer for each step, plus the lesson pages, tuner, metronome, chord-change counter, and practice log. *You practice daily inside the app, and it tracks your progress.*
 3. **Play-alongs.** Backing tracks and drum beats for each stage, section loops with slow-down, and the automatic tempo increase. *You practice songs and drills with music instead of only a click.*
 4. **Listening.** The app hears you play and marks notes as clean or not, and in time or not. It can also run the stage checks for you. *You get feedback without a teacher.*
 5. **Sharing.** Open the app to other people.
