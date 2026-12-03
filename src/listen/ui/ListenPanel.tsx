@@ -5,7 +5,6 @@ import { useLatency } from '../latency';
 import { runState, startRun, stopRun, useRun } from '../run';
 import { Calibration } from './Calibration';
 import { RunResults } from './Results';
-import './listen.css';
 
 export interface ListenPanelProps {
   /** unique id for this panel (only one run is active at a time) */

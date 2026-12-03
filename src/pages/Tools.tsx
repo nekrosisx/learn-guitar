@@ -6,7 +6,7 @@ import { MetronomeTool } from './tools/MetronomeTool';
 import { SongLoop } from './tools/SongLoop';
 import { TunerTool } from './tools/TunerTool';
 
-export function Tools({ tool, query }: { tool: string; query: URLSearchParams }) {
+export function Tools({ tool = 'tuner', query }: { tool?: string; query: URLSearchParams }) {
   const items = [
     { id: 'tuner', label: 'Tuner' },
     { id: 'metronome', label: 'Metronome' },

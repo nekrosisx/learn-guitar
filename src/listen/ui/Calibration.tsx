@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
 import { cancelCalibration, startCalibration, useCalibration, CAL_LISTEN_CLICKS, CAL_PLAY_CLICKS } from '../calibrate';
 import { clearLatency, useLatency } from '../latency';
-import './listen.css';
 
 const PROBLEMS = {
   'click-heard': 'The microphone heard the click itself. Wear headphones, or turn the volume down, then try again.',

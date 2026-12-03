@@ -1,0 +1,7 @@
+/* Today page, exercise cards, timer. Owned by the Today redesign. */
+.rules { margin: 10px 0; }
+.rules summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+.timer { display: flex; gap: 8px; align-items: center; margin: 10px 0; }
+.timer .time { font: 600 1.8rem ui-monospace, Menlo, monospace; min-width: 4.2ch; }
+.record { border-top: 1px dashed var(--border); margin-top: 12px; padding-top: 8px; }
+.exercise h3 { margin-top: 0; }

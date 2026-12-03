@@ -1,0 +1,20 @@
+/* Tools: tuner, metronome, chord changes, drums. */
+.row.stepper button { flex: 1; font-size: 1.1rem; }
+.tool { display: flex; flex-direction: column; }
+.bpm-display { font-size: 4.5rem; font-weight: 700; text-align: center; line-height: 1.1; margin: 10px 0 4px; font-variant-numeric: tabular-nums; }
+.bpm-display small { font-size: 1.1rem; font-weight: 400; color: var(--text-2); }
+.beats { display: flex; gap: 10px; justify-content: center; margin: 6px 0 12px; flex-wrap: wrap; }
+.dot { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--border); } .dot.first { border-color: var(--accent); }
+.dot.lit { background: var(--accent); border-color: var(--accent); }
+.tuner-note { text-align: center; margin: 14px 0; } .tuner-note .note { font-size: 6rem; font-weight: 700; line-height: 1; }
+.tuner-note.good .note { color: var(--good); }
+.gauge { position: relative; height: 22px; margin: 14px 8px 6px; border-radius: 11px; background: var(--surface); border: 1px solid var(--border); }
+.gauge .mid { position: absolute; left: 50%; top: -4px; bottom: -4px; width: 3px; background: var(--good); transform: translateX(-50%); }
+.gauge .needle { position: absolute; top: 2px; bottom: 2px; width: 10px; margin-left: -5px; border-radius: 5px; background: var(--accent); transition: left .1s; }
+.hint { min-height: 1.6em; font-weight: 600; }
+.strings { display: flex; gap: 6px; justify-content: center; }
+.string { flex: 1; max-width: 64px; min-height: 52px; border: 1px solid var(--border); border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 700; background: var(--surface); }
+.string small { font-weight: 400; color: var(--text-2); font-size: .7rem; } .string.on { background: var(--accent); color: var(--on-accent); } .string.on small { color: inherit; }
+button.tap { min-height: 200px; border-radius: 24px; font-size: 5rem; font-weight: 700; flex-direction: column; width: 100%; margin: 10px 0; background: var(--surface); touch-action: manipulation; }
+button.tap small { font-size: .95rem; font-weight: 400; color: var(--text-2); padding: 0 12px; text-align: center; }
+.bpm-display.small { font-size: 2.6rem; margin: 0; text-align: left; }

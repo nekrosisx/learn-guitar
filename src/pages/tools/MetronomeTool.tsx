@@ -1,4 +1,3 @@
-import '../../listen/ui/listen.css';
 import { useEffect, useRef, useState } from 'react';
 import { metronome } from '../../audio/metronome';
 import { allExercises } from '../../content';
