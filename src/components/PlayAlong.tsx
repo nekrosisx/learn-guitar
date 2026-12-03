@@ -1,3 +1,4 @@
+import { Minus, Play, Plus, Square } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { Backing } from '../content';
 import { MAX_BPM, MIN_BPM, clampBpm } from '../audio/timing';
@@ -104,17 +105,23 @@ export function PlayAlongPanel({ backing, timeSignature, startBpm, targetBpm, pa
   parts.push('chords');
   }
 
+  const pct = running && bar !== null && bar >= 0 && backing.chords.length ? Math.min(100, ((bar + 1) / backing.chords.length) * 100) : 0;
+
   return (
     <div className="playalong">
-      <div className="row between">
-        <div className="bpm-display small" aria-live="polite">{bpm}<small> bpm</small></div>
-        <button className="primary" onClick={toggle} aria-pressed={running}>{running ? 'Stop' : 'Play'}</button>
+      <div className="pa-head">Play along</div>
+      <div className="pa-main">
+        <button className="primary pa-play" onClick={toggle} aria-pressed={running} aria-label={running ? 'Stop' : 'Play'}>
+          {running ? <Square fill="currentColor" /> : <Play fill="currentColor" />}
+        </button>
+        <div className="pa-tempo">
+          <button className="icon" onClick={() => change(bpm - 5)} aria-label="Slower by 5" disabled={bpm <= MIN_BPM}><Minus /></button>
+          <div className="pa-bpm" aria-live="polite"><b>{bpm}</b><small>bpm</small></div>
+          <button className="icon" onClick={() => change(bpm + 5)} aria-label="Faster by 5" disabled={bpm >= MAX_BPM}><Plus /></button>
+        </div>
       </div>
-      <div className="row stepper">
-        <button onClick={() => change(bpm - 5)} aria-label="Slower by 5" disabled={bpm <= MIN_BPM}>-5</button>
-        <button onClick={() => change(bpm + 5)} aria-label="Faster by 5" disabled={bpm >= MAX_BPM}>+5</button>
-      </div>
-      <p className="meta" aria-live="polite">
+      <div className="progress pa-progress" aria-hidden="true"><i style={{ width: `${pct}%` }} /></div>
+      <p className="pa-status" aria-live="polite">
         {running ? (bar === -1 ? 'Count-in. Start on the next bar.' : bar !== null ? (!backing.chords[bar] ? 'Playing' : `Bar ${bar + 1} of ${backing.chords.length}: ${backing.chords[bar]}`) : '') : (!backing.chords[0] ? 'One bar count-in, then the beat repeats.' : `${backing.chords.length} bars, one bar count-in${backing.loop ? ', then it repeats' : ''}.`)}
       </p>
       {asking && (
@@ -127,7 +134,7 @@ export function PlayAlongPanel({ backing, timeSignature, startBpm, targetBpm, pa
         </div>
       )}
       {message && <p className="meta" role="status">{message}</p>}
-      <details>
+      <details className="pa-volume">
         <summary>Volume</summary>
         <PartVolumes parts={parts} />
       </details>
@@ -140,7 +147,7 @@ export function PlayAlong({ backing, timeSignature, startBpm, targetBpm }: Props
   const [open, setOpen] = useState(false);
   return (
     <div className="playalong-wrap">
-      <button onClick={() => setOpen((o) => !o)} aria-expanded={open}>{open ? 'Hide play-along' : 'Play along'}</button>
+      <button className="soft" onClick={() => setOpen((o) => !o)} aria-expanded={open}><Play />{open ? 'Hide play-along' : 'Play along'}</button>
       {open && <PlayAlongPanel backing={backing} timeSignature={timeSignature} startBpm={startBpm} targetBpm={targetBpm} />}
     </div>
   );

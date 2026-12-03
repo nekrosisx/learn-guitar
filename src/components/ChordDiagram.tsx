@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { SVGuitarChord } from 'svguitar';
 import { content } from '../content';
 import type { ChordShape } from '../content';
+import { useTheme } from '../ui/theme';
 
 export function drawChord(el: HTMLElement, name: string, shape: ChordShape, color: string, bg = '#fff') {
   el.innerHTML = '';
@@ -33,23 +34,19 @@ export function drawChord(el: HTMLElement, name: string, shape: ChordShape, colo
 
 export function ChordDiagram({ name, small }: { name: string; small?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [theme, setTheme] = useState(0);
+  const { resolved } = useTheme();
   const shape = content.chords[name];
   useEffect(() => {
-    const mq = window.matchMedia('(prefers-color-scheme: dark)');
-    const on = () => setTheme((n) => n + 1);
-    mq.addEventListener('change', on);
-    return () => mq.removeEventListener('change', on);
-  }, []);
-  useEffect(() => {
     if (!ref.current || !shape) return;
-    const color = getComputedStyle(ref.current).color;
+    const root = getComputedStyle(document.documentElement);
+    const color = root.getPropertyValue('--text').trim() || getComputedStyle(ref.current).color;
+    const bg = root.getPropertyValue('--surface').trim() || '#fff';
     try {
-      drawChord(ref.current, name, shape, color, getComputedStyle(document.body).backgroundColor);
+      drawChord(ref.current, name, shape, color, bg);
     } catch {
       ref.current.textContent = name;
     }
-  }, [name, shape, theme]);
+  }, [name, shape, resolved]);
   if (!shape) return <div className="chord missing">Unknown chord: {name}</div>;
   return <div ref={ref} className={'chord' + (small ? ' small' : '')} />;
 }

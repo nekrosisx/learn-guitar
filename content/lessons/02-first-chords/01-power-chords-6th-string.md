@@ -90,7 +90,7 @@ G5 has the root on fret 3 of the 6th string. First finger on fret 3 of the 6th s
 - The chord sounds full and does not buzz.
 - You can slide the shape to a new fret and keep it clean.
 
-## How to practise the changes
+## How to practice the changes
 
 1. Set a timer for one minute. Choose two chords.
 2. Play one down strum on the first chord. Then change to the second chord and strum once. Keep going back and forth.

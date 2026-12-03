@@ -13,7 +13,7 @@ exercises:
     subdivision: quarter
     timeSignature: "4/4"
     chords: []
-    practises: [s6a-bends]
+    practices: [s6a-bends]
     instructions: >
       Play the G string at fret 7 and listen to the pitch. Bend it up one whole step
       and hold it. Check on a tuner that it matches the note of fret 9. Release it.
@@ -36,7 +36,7 @@ exercises:
     subdivision: eighth
     timeSignature: "4/4"
     chords: []
-    practises: [s6a-bends]
+    practices: [s6a-bends]
     instructions: >
       Play each lick four times in a row, then play all four in order with one bar
       between. Start every bend with a sharp pick attack. Check the bend target on a
@@ -58,7 +58,7 @@ exercises:
     subdivision: triplet
     timeSignature: "4/4"
     chords: []
-    practises: [s6a-bends]
+    practices: [s6a-bends]
     backing:
       chords: [A7, D7, A7, A7, D7, D7, A7, A7, E7, D7, A7, E7]
       feel: shuffle
@@ -165,7 +165,7 @@ Press the B string at fret 5. Press and pick the G string at fret 7 together wit
 - Bending past the target pitch.
 - Soft attack with no push.
 - Not pushing with the extra fingers behind the bending finger.
-- Hitting the neighbouring string while you bend.
+- Hitting the neighboring string while you bend.
 
 ## How to tell it is clean
 

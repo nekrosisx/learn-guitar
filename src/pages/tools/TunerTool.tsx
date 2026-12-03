@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { TunerHandle, startTuner } from '../../audio/tuner';
+import { Mic, MicOff } from 'lucide-react';
 import { Pitch, STRINGS, freqToNote, nearestString } from '../../audio/pitch';
 
 export function TunerTool() {
@@ -44,25 +45,32 @@ export function TunerTool() {
   const inTune = near && Math.abs(near.cents) <= 5;
   const hint = !near ? '' : inTune ? 'In tune' : near.cents < 0 ? 'Too low: tighten the string' : 'Too high: loosen the string';
 
+  const clamped = near ? Math.max(-50, Math.min(50, near.cents)) : 0;
+  const ticks = [-50, -40, -30, -20, -10, 0, 10, 20, 30, 40, 50];
   return (
-    <div className="tool">
-      <button className="primary big" onClick={on ? stop : start}>{on ? 'Stop tuner' : 'Start tuner'}</button>
-      {error && <p className="notice" role="alert">{error}</p>}
-      <div className={'tuner-note' + (inTune ? ' good' : '')} aria-live="polite">
-        <div className="note">{note ? note.name : '–'}</div>
-        <div className="meta">{near ? `${near.string.name} string (${near.string.note}) · ${cents > 0 ? '+' : ''}${cents} cents` : on ? 'Pluck a string' : 'Press start, then pluck a string'}</div>
-        <div className="gauge" aria-hidden="true">
-          <span className="mid" />
-          {near && <span className="needle" style={{ left: `${50 + Math.max(-50, Math.min(50, near.cents)) }%` }} />}
+    <div className="tool-narrow">
+      <div className={'card tuner' + (inTune ? ' good' : '') + (near ? ' live' : '')}>
+        <div className="tuner-note" aria-live="polite">
+          <div className="note">{note ? note.name : '–'}</div>
+          <div className="tuner-cents">{near ? `${cents > 0 ? '+' : ''}${cents} cents` : on ? 'Listening' : 'Mic is off'}</div>
         </div>
-        <div className="hint">{hint}</div>
+        <div className="gauge" aria-hidden="true">
+          <div className="ticks">{ticks.map((t) => <span key={t} className={t === 0 ? 'zero' : t % 20 === 0 ? 'major' : ''} />)}</div>
+          <span className="needle" style={{ left: `${50 + clamped}%`, opacity: near ? 1 : 0.25 }} />
+        </div>
+        <div className="gauge-labels" aria-hidden="true"><span>Flat</span><span>In tune</span><span>Sharp</span></div>
+        <div className="hint" role="status">{hint || (on ? 'Pluck a string' : 'Press start, then pluck a string')}</div>
+        {error && <p className="notice" role="alert">{error}</p>}
+        <button className={on ? 'big' : 'primary big'} onClick={on ? stop : start}>{on ? <MicOff /> : <Mic />}{on ? 'Stop microphone' : 'Start microphone'}</button>
       </div>
-      <div className="strings">
-        {STRINGS.map((s) => (
-          <span key={s.number} className={'string' + (near?.string.number === s.number ? ' on' : '')}>{s.note.replace(/\d/, '')}<small>{s.number}</small></span>
-        ))}
+      <div className="card tight">
+        <div className="strings" role="group" aria-label="Guitar strings">
+          {STRINGS.map((s) => (
+            <span key={s.number} className={'string' + (near?.string.number === s.number ? ' on' : '')}>{s.note.replace(/\d/, '')}<small>{s.number}</small></span>
+          ))}
+        </div>
+        <p className="meta tool-hint">Strings from thickest (6) to thinnest (1): E A D G B E. Tune up to the note, not down.{near ? ` Now hearing the ${near.string.name} string.` : ''}</p>
       </div>
-      <p className="meta">Strings from thickest (6) to thinnest (1): E A D G B E. Tune up to the note, not down.</p>
     </div>
   );
 }

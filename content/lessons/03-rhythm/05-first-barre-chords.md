@@ -80,7 +80,7 @@ A barre chord uses one finger to press all six strings. The same shape slides up
 
 - Muted strings from a soft barre. Press harder at the weak spot, often the B string or the low E.
 - Squeezing too much with the thumb. Use arm weight.
-- Practising until the hand is sore. Stop at the first ache.
+- Practicing until the hand is sore. Stop at the first ache.
 
 ## How to tell it is clean
 

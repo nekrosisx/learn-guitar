@@ -1,10 +1,13 @@
 import { useState } from 'react';
 import { content } from '../../content';
+import { RotateCcw, Save, Undo2 } from 'lucide-react';
+import { ProgressRing } from '../../ui';
 import { ChordDiagram } from '../../components/ChordDiagram';
 import { fmt, useCountdown } from '../../components/Timer';
-import { addEntry, recordPass } from '../../progress/store';
+import { addEntry, recordPass, useProgress } from '../../progress/store';
 
 export function ChordChanges({ query }: { query: URLSearchParams }) {
+  const progress = useProgress();
   const names = Object.keys(content.chords);
   const [a, setA] = useState(query.get('a') && content.chords[query.get('a')!] ? query.get('a')! : names[0] ?? '');
   const [b, setB] = useState(query.get('b') && content.chords[query.get('b')!] ? query.get('b')! : names[1] ?? '');
@@ -38,24 +41,44 @@ export function ChordChanges({ query }: { query: URLSearchParams }) {
   };
 
   if (!names.length) return <p className="notice">No chords found yet.</p>;
+  const pair = progress.entries.filter((e) => e.exerciseId === `changes:${a}-${b}` && e.count != null).sort((x, y) => y.at - x.at);
+  const bestCount = Math.max(0, count, ...pair.map((e) => e.count ?? 0));
+  const lastCount = pair[0]?.count;
   return (
-    <div className="tool">
-      <div className="row two">
-        <label>First chord<select value={a} onChange={(e) => { setA(e.target.value); reset(); }}>{names.map((n) => <option key={n}>{n}</option>)}</select></label>
-        <label>Second chord<select value={b} onChange={(e) => { setB(e.target.value); reset(); }}>{names.map((n) => <option key={n}>{n}</option>)}</select></label>
+    <div className="tool-grid">
+      <div className="card tool-main changes">
+        <div className="ring-wrap">
+          <ProgressRing value={t.left / 60} size={280} stroke={10} label={`${fmt(t.left)} left`}>
+            <button className={'tap' + (finished ? ' done' : '')} disabled={finished} onClick={() => { if (!t.running) t.start(); setCount((c) => c + 1); }} aria-label="Count one change">
+              <span className="tap-count">{count}</span>
+              <small>{finished ? 'Time is up' : isNew ? 'Tap per change' : 'changes'}</small>
+            </button>
+          </ProgressRing>
+        </div>
+        <div className="bpm-display small"><span className="num">{fmt(t.left)}</span></div>
+        <p className="meta center">{isNew ? 'Tap each time you change chord. The timer starts on your first tap.' : finished ? 'Well done. Save the result or start over.' : 'Keep going.'}</p>
+        <div className="row center">
+          <button onClick={() => setCount((c) => Math.max(0, c - 1))} disabled={finished}><Undo2 />Undo one</button>
+          <button onClick={reset} className="ghost"><RotateCcw />Start over</button>
+          {finished && <button className="primary" onClick={save} disabled={!!saved}><Save />Save result</button>}
+        </div>
+        {saved && <p className="tip" role="status">{saved}</p>}
       </div>
-      <div className="chord-row"><ChordDiagram name={a} small /><ChordDiagram name={b} small /></div>
-      <div className="bpm-display">{fmt(t.left)}</div>
-      <button className="tap" disabled={finished} onClick={() => { if (!t.running) t.start(); setCount((c) => c + 1); }} aria-label="Count one change">
-        {count}
-        <small>{isNew ? 'Tap each time you change chord. The timer starts on your first tap.' : finished ? 'Time is up' : 'changes'}</small>
-      </button>
-      <div className="row">
-        <button onClick={() => setCount((c) => Math.max(0, c - 1))} disabled={finished}>Undo one</button>
-        <button onClick={reset} className="ghost">Start over</button>
-        {finished && <button className="primary" onClick={save} disabled={!!saved}>Save result</button>}
+      <div className="tool-side">
+        <div className="card">
+          <h2 className="card-title">Chords</h2>
+          <div className="row two">
+            <label>First chord<select value={a} onChange={(e) => { setA(e.target.value); reset(); }}>{names.map((n) => <option key={n}>{n}</option>)}</select></label>
+            <label>Second chord<select value={b} onChange={(e) => { setB(e.target.value); reset(); }}>{names.map((n) => <option key={n}>{n}</option>)}</select></label>
+          </div>
+          <div className="chord-row"><ChordDiagram name={a} small /><ChordDiagram name={b} small /></div>
+        </div>
+        <div className="stat-row">
+          <div className="stat"><b>{count}</b><span>Now</span></div>
+          <div className="stat"><b>{bestCount || '–'}</b><span>Best</span></div>
+          <div className="stat"><b>{lastCount ?? '–'}</b><span>Last saved</span></div>
+        </div>
       </div>
-      {saved && <p className="tip" role="status">{saved}</p>}
     </div>
   );
 }

@@ -1,0 +1,92 @@
+/* Tools: hub, tuner, metronome, chord changes, drums. */
+
+/* Hub */
+.tool-hub { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--s-3); }
+a.card.tool-card { display: flex; align-items: center; gap: var(--s-4); margin: 0; padding: var(--s-4) var(--s-5); min-height: 88px; }
+.tool-icon { width: 48px; height: 48px; border-radius: var(--r-md); background: var(--accent-soft); color: var(--accent-text); display: grid; place-items: center; flex: none; }
+.tool-icon svg { width: 24px; height: 24px; }
+.tool-card-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.tool-card-text b { font-size: 1.05rem; font-weight: 650; }
+.tool-card-text span { color: var(--text-2); font-size: .88rem; }
+.tool-switch { margin: 0 0 var(--s-4); }
+
+/* Layout */
+.tool-grid { display: grid; gap: var(--s-4); align-items: start; }
+.tool-grid .card { margin: 0; }
+.tool-side { display: flex; flex-direction: column; gap: var(--s-4); min-width: 0; }
+.tool-main { min-width: 0; }
+@media (min-width: 860px) { .tool-grid { grid-template-columns: minmax(0, 1.25fr) minmax(300px, 1fr); } }
+.tool-narrow { max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; gap: var(--s-4); }
+.tool-narrow .card { margin: 0; }
+.card-title { font-size: 1rem; margin: 0 0 var(--s-2); }
+.center { text-align: center; justify-content: center; }
+.tool-hint { margin: var(--s-3) 0 0; text-align: center; }
+
+/* Metronome */
+.tool-main .bpm-display { font-size: 5.5rem; font-weight: 700; text-align: center; line-height: 1; letter-spacing: -.03em; margin: var(--s-2) 0 var(--s-1); font-variant-numeric: tabular-nums; display: flex; align-items: baseline; justify-content: center; gap: 8px; }
+.bpm-display small { font-size: 1.1rem; font-weight: 500; letter-spacing: 0; color: var(--text-2); }
+.bpm-display.small { font-size: 2rem !important; margin: var(--s-2) 0 0; }
+.tempo-name { text-align: center; color: var(--text-2); font-weight: 550; font-size: .95rem; }
+.beats { display: flex; gap: 12px; justify-content: center; margin: var(--s-5) 0; flex-wrap: wrap; min-height: 28px; }
+.dot { width: 26px; height: 26px; border-radius: 50%; background: var(--surface-3); border: 2px solid transparent; transition: background-color var(--dur-2) var(--ease), transform var(--dur-2) var(--ease); }
+.dot.first { border-color: var(--accent); background: var(--accent-soft); }
+.dot.lit { background: var(--accent); transform: scale(1.3); transition-duration: 40ms; }
+.dot.first.lit { transform: scale(1.5); }
+.stepper { margin: var(--s-2) 0 var(--s-1); }
+.stepper > button { font-size: 1.05rem; font-variant-numeric: tabular-nums; min-height: 44px; }
+.stepper > button:hover { background: var(--surface); }
+.tool-main input[type=range] { margin: var(--s-2) 0 var(--s-4); }
+.tool-actions { display: flex; flex-direction: column; gap: var(--s-3); }
+.tool-actions .big { min-height: 60px; border-radius: var(--r-xl); }
+.tool-actions .go svg { width: 22px; height: 22px; }
+.tool-actions .go.on { background: var(--text); border-color: var(--text); color: var(--bg); }
+@media (min-width: 560px) { .tool-actions { flex-direction: row; } .tool-actions .go { flex: 2; } .tool-actions button:not(.go) { flex: 1; } }
+.listen-toggle { margin: 0; }
+
+/* Tuner */
+.tuner { text-align: center; padding: var(--s-6) var(--s-5); }
+.tuner-note .note { font-size: 7.5rem; font-weight: 700; line-height: 1; letter-spacing: -.04em; color: var(--text-3); transition: color var(--dur-2) var(--ease); }
+.tuner.live .note { color: var(--text); }
+.tuner.good .note, .tuner.good .tuner-cents { color: var(--good); }
+.tuner-cents { font-size: 1.1rem; font-weight: 600; color: var(--text-2); font-variant-numeric: tabular-nums; margin-top: var(--s-1); transition: color var(--dur-2) var(--ease); }
+.gauge { position: relative; height: 44px; margin: var(--s-6) var(--s-2) var(--s-1); border-radius: var(--r-full); background: var(--surface-2); border: 1px solid var(--border); transition: background-color var(--dur-2) var(--ease), border-color var(--dur-2) var(--ease); }
+.tuner.good .gauge { background: var(--good-soft); border-color: var(--good); }
+.gauge .ticks { position: absolute; inset: 0 14px; display: flex; justify-content: space-between; align-items: center; }
+.gauge .ticks span { width: 2px; height: 10px; border-radius: 1px; background: var(--border-strong); }
+.gauge .ticks .major { height: 16px; }
+.gauge .ticks .zero { height: 28px; background: var(--good); width: 3px; }
+.gauge .needle { position: absolute; top: 5px; bottom: 5px; width: 8px; margin-left: -4px; border-radius: 4px; background: var(--accent); box-shadow: var(--shadow-1); transition: left 140ms var(--ease), opacity var(--dur-2) var(--ease), background-color var(--dur-2) var(--ease); }
+.tuner.good .needle { background: var(--good); }
+.gauge-labels { display: flex; justify-content: space-between; margin: 0 var(--s-3); font-size: .75rem; color: var(--text-3); font-weight: 550; }
+.hint { min-height: 1.6em; font-weight: 600; margin: var(--s-4) 0 var(--s-4); color: var(--text-2); }
+.tuner.good .hint { color: var(--good); }
+.tuner .notice { text-align: left; }
+.strings { display: flex; gap: var(--s-2); justify-content: center; }
+.string { width: 48px; height: 48px; flex: none; border-radius: 50%; border: 1px solid var(--border-strong); background: var(--surface); display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 700; font-size: 1rem; line-height: 1; transition: background-color var(--dur-2) var(--ease), color var(--dur-2) var(--ease), transform var(--dur-2) var(--ease); }
+.string small { font-weight: 500; color: var(--text-3); font-size: .65rem; margin-top: 2px; }
+.string.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); transform: scale(1.1); }
+.string.on small { color: inherit; opacity: .8; }
+.tuner.good ~ .card .string.on { background: var(--good); border-color: var(--good); }
+@media (max-width: 380px) { .string { width: 44px; height: 44px; } .strings { gap: 6px; } }
+
+/* Chord changes */
+.changes { text-align: center; }
+.ring-wrap { display: flex; justify-content: center; margin: var(--s-2) 0; }
+.ring-wrap .ring .fill { stroke-linecap: round; transition: stroke-dashoffset 220ms linear; }
+.ring-wrap > div { max-width: 100%; }
+button.tap { width: 220px; height: 220px; border-radius: 50%; flex-direction: column; gap: 0; background: var(--accent-soft); border: 0; color: var(--accent-text); box-shadow: none; touch-action: manipulation; transition: transform 90ms var(--ease), background-color var(--dur-1) var(--ease); -webkit-tap-highlight-color: transparent; }
+button.tap:hover { background: var(--accent-soft); }
+button.tap:active { transform: scale(.94); background: var(--accent); color: var(--on-accent); }
+button.tap.done { background: var(--good-soft); color: var(--good); opacity: 1; }
+.tap-count { font-size: 5.5rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
+button.tap small { font-size: .9rem; font-weight: 550; margin-top: 4px; }
+.changes .bpm-display.small { margin-top: var(--s-3); }
+.changes .meta { margin: var(--s-1) 0 var(--s-3); }
+.changes .row { justify-content: center; }
+.chord-row { display: flex; gap: var(--s-4); justify-content: center; margin-top: var(--s-3); }
+.tool-side .stat-row { grid-template-columns: repeat(3, 1fr); margin: 0; }
+.tool-side .stat { padding: var(--s-3); text-align: center; }
+
+/* Drums */
+.drums .tool-main { order: 2; }
+@media (min-width: 860px) { .drums .tool-main { order: 0; } }

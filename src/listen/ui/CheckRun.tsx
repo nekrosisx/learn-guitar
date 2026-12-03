@@ -1,3 +1,4 @@
+import { Play } from 'lucide-react';
 import type { Check } from '../../content/types';
 import { recordPass } from '../../progress/store';
 import { CHECK_BARS, exerciseForCheck } from '../checks';
@@ -10,7 +11,7 @@ export function CheckRun({ check }: { check: Check }) {
   return (
     <div className="check-run">
       <details>
-        <summary><strong>Run this check</strong></summary>
+        <summary><Play />Run this check</summary>
         <p className="meta">
           The app plays {CHECK_BARS} bars at {check.bpm} bpm with a one-bar count-in, using the tab of "{ex.name}". It passes when at least 90% of the notes are clean and in time. A pass is counted for today.
         </p>

@@ -3,7 +3,7 @@ id: s2-strums-song
 stage: stage-2
 order: 6
 title: Down strums in time and the daily song
-summary: Strum chords on the beat with a metronome and practise a real song.
+summary: Strum chords on the beat with a metronome and practice a real song.
 exercises:
   - id: s2-strum-ex1
     name: Down strums on A and D
@@ -38,7 +38,7 @@ exercises:
     instructions: >
       Play E for four beats, A for four beats, D for four beats, then A for four beats. Down strum on each beat. Change on beat 1 without a gap. Start at 60 bpm.
   - id: s2-strum-ex3
-    name: Practise the current song
+    name: Practice the current song
     block: song
     minutes: 7
     instructions: >
@@ -74,7 +74,7 @@ For the song: choose a song from the list. Play one section at a time. Put the s
 - The chord change does not break the beat.
 - You can play a four-chord pattern for two minutes without a stop.
 
-## How to practise the changes
+## How to practice the changes
 
 1. Set a timer for one minute. Choose two chords.
 2. Play one down strum on the first chord. Then change to the second chord and strum once. Keep going back and forth.

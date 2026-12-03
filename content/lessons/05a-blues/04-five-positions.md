@@ -157,7 +157,7 @@ E|----15---17-|
 
 ## Common mistakes
 
-- Memorising numbers but not hearing the notes. Say the note names.
+- Memorizing numbers but not hearing the notes. Say the note names.
 - Learning one position only. Learn all five.
 - Moving to a new position without a pattern. Use the link exercise.
 - Poor tuning on slides between positions.

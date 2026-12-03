@@ -50,7 +50,7 @@ exercises:
     subdivision: triplet
     timeSignature: "4/4"
     chords: []
-    practises: [s6a-trade-fours]
+    practices: [s6a-trade-fours]
     backing:
       chords: [A7, D7, A7, A7, D7, D7, A7, A7, E7, D7, A7, E7]
       feel: shuffle
@@ -109,7 +109,7 @@ exercises:
     subdivision: triplet
     timeSignature: "4/4"
     chords: []
-    practises: [s6a-chorus]
+    practices: [s6a-chorus]
     backing:
       chords: [A7, D7, A7, A7, D7, D7, A7, A7, E7, D7, A7, E7]
       feel: shuffle

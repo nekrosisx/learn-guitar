@@ -13,7 +13,7 @@ exercises:
     subdivision: triplet
     timeSignature: "4/4"
     chords: []
-    practises: [s6a-turnarounds]
+    practices: [s6a-turnarounds]
     backing:
       chords: [A7, D7, A7, A7, D7, D7, A7, A7, E7, D7, A7, E7]
       feel: shuffle
@@ -48,7 +48,7 @@ exercises:
     subdivision: triplet
     timeSignature: "4/4"
     chords: []
-    practises: [s6a-turnarounds]
+    practices: [s6a-turnarounds]
     backing:
       chords: [E7, A7, E7, E7, A7, A7, E7, E7, B7, A7, E7, B7]
       feel: shuffle
@@ -86,7 +86,7 @@ exercises:
     subdivision: triplet
     timeSignature: "4/4"
     chords: []
-    practises: [s6a-turnarounds]
+    practices: [s6a-turnarounds]
     backing:
       chords: [A7, D7, A7, A7, D7, D7, A7, A7, E7, D7, A7, E7]
       feel: shuffle
@@ -114,7 +114,7 @@ exercises:
     subdivision: triplet
     timeSignature: "4/4"
     chords: []
-    practises: [s6a-turnarounds]
+    practices: [s6a-turnarounds]
     backing:
       chords: [E7, A7, E7, E7, A7, A7, E7, E7, B7, A7, E7, B7]
       feel: shuffle

@@ -18,7 +18,7 @@ checks:
     target: 30
     chords: [G, C]
   - id: s1-orphan
-    text: Nothing practises this but it is manual.
+    text: Nothing practices this but it is manual.
     kind: tempo
     bpm: 200
 songs:

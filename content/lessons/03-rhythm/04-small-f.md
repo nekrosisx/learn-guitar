@@ -64,7 +64,7 @@ The small F is an easy version of F that uses only the top four strings. It give
 3. Ring finger on the D string at fret 3.
 4. Strum only the top four strings (D, G, B, e). Do not play the two low strings.
 5. Check each string one at a time. Fix any buzz.
-6. Practise the change C to F and back. Move all fingers at the same time.
+6. Practice the change C to F and back. Move all fingers at the same time.
 
 [chord:C]
 

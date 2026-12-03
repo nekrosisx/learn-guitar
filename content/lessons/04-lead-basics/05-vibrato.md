@@ -19,7 +19,7 @@ exercises:
       three. Shake the string up and down at the speed of two shakes per count,
       with an even rhythm. The pitch should rise a little above the note and come
       back to it. It should never go below the note. Check by ear: the note should
-      stay centred.
+      stay centered.
     tab: |2
          1     2     3     4      
       e|-8~~~~-5~~~~-------------|

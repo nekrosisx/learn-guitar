@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { Pause, Play, RotateCcw, BellRing } from 'lucide-react';
 
 export function useCountdown(seconds: number, onDone?: () => void) {
   const [left, setLeft] = useState(seconds);
@@ -37,18 +38,35 @@ export function useCountdown(seconds: number, onDone?: () => void) {
 export const fmt = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 
 export function Timer({ minutes }: { minutes: number }) {
-  const t = useCountdown(minutes * 60, () => {
+  const total = minutes * 60;
+  const t = useCountdown(total, () => {
     try {
       navigator.vibrate?.(300);
     } catch {
       /* ignore */
     }
   });
+  const over = t.left === 0;
+  const pct = total > 0 ? ((total - t.left) / total) * 100 : 0;
   return (
-    <div className="timer">
-      <span className="time" aria-live="off">{fmt(t.left)}</span>
-      {t.running ? <button onClick={t.pause}>Pause</button> : <button className="primary" onClick={t.start}>{t.left === 0 ? 'Again' : 'Start'}</button>}
-      <button onClick={t.reset} className="ghost">Reset</button>
+    <div className={'timer' + (over ? ' over' : '') + (t.running ? ' running' : '')}>
+      <div className="timer-main">
+        <div className="timer-read">
+          <span className="time num" aria-live="off">{fmt(t.left)}</span>
+          <span className="timer-label">
+            {over ? <><BellRing aria-hidden="true" /> Time is up</> : t.running ? 'Keep going' : t.left < total ? 'Paused' : `${minutes} minute timer`}
+          </span>
+        </div>
+        <div className="timer-actions">
+          <button className="ghost icon" onClick={t.reset} aria-label="Reset timer" title="Reset"><RotateCcw /></button>
+          {t.running ? (
+            <button className="primary icon" onClick={t.pause} aria-label="Pause timer"><Pause /></button>
+          ) : (
+            <button className="primary icon" onClick={t.start} aria-label={over ? 'Start again' : 'Start timer'}><Play /></button>
+          )}
+        </div>
+      </div>
+      <div className="progress"><i style={{ width: `${pct}%` }} /></div>
     </div>
   );
 }

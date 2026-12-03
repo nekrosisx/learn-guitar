@@ -1,3 +1,4 @@
+import { CheckCircle2, Mic, XCircle } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { Subdivision } from '../../audio/timing';
 import { InputDevice, listInputs, micSupported, saveDevice, savedDevice } from '../capture';
@@ -5,7 +6,6 @@ import { useLatency } from '../latency';
 import { runState, startRun, stopRun, useRun } from '../run';
 import { Calibration } from './Calibration';
 import { RunResults } from './Results';
-import './listen.css';
 
 export interface ListenPanelProps {
   /** unique id for this panel (only one run is active at a time) */
@@ -107,9 +107,9 @@ export function ListenPanel(p: ListenPanelProps) {
   return (
     <div className="listen">
       {p.toggle !== false && (
-        <label className="listen-toggle">
-          <input type="checkbox" checked={on} onChange={(e) => toggleOn(e.target.checked)} />
-          Listen while I play
+        <label className="switch listen-toggle">
+          <span className="listen-toggle-text"><Mic />Listen while I play</span>
+          <input type="checkbox" role="switch" checked={on} onChange={(e) => toggleOn(e.target.checked)} />
         </label>
       )}
       {on && (
@@ -136,16 +136,22 @@ export function ListenPanel(p: ListenPanelProps) {
             )}
             {latency && !active && !calOpen && <button className="ghost" onClick={() => setCalOpen(true)}>Set up the timing again</button>}
           </div>
-          <div role="status" aria-live="polite" className="status">{status}</div>
+          <div role="status" aria-live="polite" className={'status ' + (run.phase === 'error' ? 'is-error' : active ? 'is-live' : 'is-idle')}>
+            {(status || run.phase === 'error') && <i className="dot" aria-hidden="true" />}
+            {status}
+          </div>
           {run.tabProblem && <p className="notice">The tab could not be read, so only the click is used for timing.</p>}
           {run.phase === 'error' && <p className="notice" role="alert">{run.error}</p>}
           {run.phase === 'done' && run.checkId && (
             <p className={'verdict ' + (run.passed ? 'pass' : 'fail')} role="status">
-              {run.passed
-                ? 'Passed. This check is counted for today.'
-                : run.summary.total === 0
-                  ? 'No notes were heard.'
-                  : `Not this time. ${run.summary.percentGood}% of the notes were clean and in time. You need 90%.`}
+              {run.passed ? <CheckCircle2 /> : <XCircle />}
+              <span>
+                {run.passed
+                  ? 'Passed. This check is counted for today.'
+                  : run.summary.total === 0
+                    ? 'No notes were heard.'
+                    : `Not this time. ${run.summary.percentGood}% of the notes were clean and in time. You need 90%.`}
+              </span>
             </p>
           )}
           {(run.phase === 'done' || active) && <RunResults run={run} />}

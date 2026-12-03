@@ -3,7 +3,7 @@ id: s1-jumps-song
 stage: stage-1
 order: 6
 title: Position jumps and the daily song
-summary: Move the fretting hand along the neck and practise a real song a section at a time.
+summary: Move the fretting hand along the neck and practice a real song a section at a time.
 exercises:
   - id: s1-jump-ex1
     name: Position jumps on the 6th string
@@ -22,7 +22,7 @@ exercises:
       A|-----------------|-----------------|
       E|-1-2-3-4-5-6-7-8-|-8-7-6-5-4-3-2-1-|
   - id: s1-song-ex1
-    name: Practise the current song
+    name: Practice the current song
     block: song
     minutes: 7
     instructions: >

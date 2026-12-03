@@ -52,7 +52,7 @@ export function chroma(sp: Spectrum, lo = 75, hi = 2000): Float64Array {
   const from = Math.ceil(lo / sp.binHz);
   const to = Math.min(sp.mag.length - 2, Math.floor(hi / sp.binHz));
   for (let k = from; k <= to; k++) {
-    // only spectral peaks, so one note does not smear over its neighbours
+    // only spectral peaks, so one note does not smear over its neighbors
     if (!(sp.mag[k] > sp.mag[k - 1] && sp.mag[k] >= sp.mag[k + 1])) continue;
     const midi = freqToMidi(k * sp.binHz);
     const pc = ((Math.round(midi) % 12) + 12) % 12;

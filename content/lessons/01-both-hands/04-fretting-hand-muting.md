@@ -22,7 +22,7 @@ exercises:
       A|-----------------|
       E|-3---3---3---3---|
   - id: s1-mute-ex2
-    name: Mute the neighbour strings
+    name: Mute the neighbor strings
     block: technique
     minutes: 5
     bpm: { start: 50, target: 80 }
@@ -62,7 +62,7 @@ Two skills here:
 
 1. Fret a note and play it. Let it ring.
 2. Release the pressure but keep the finger touching the string. The note stops.
-3. For neighbour strings, let the tip of a finger lean on the higher string. Let the finger's underside rest on the lower string.
+3. For neighbor strings, let the tip of a finger lean on the higher string. Let the finger's underside rest on the lower string.
 4. Keep the strings you are not playing quiet at all times.
 5. For muted strums, lay the fingers flat across all strings without pressing. Strum and listen for a dry click.
 

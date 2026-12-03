@@ -29,7 +29,7 @@ rules:
 ---
 # Daily routine
 
-Thirty minutes a day. Five blocks. Do them in this order, every day you practise.
+Thirty minutes a day. Five blocks. Do them in this order, every day you practice.
 
 ## The five blocks
 

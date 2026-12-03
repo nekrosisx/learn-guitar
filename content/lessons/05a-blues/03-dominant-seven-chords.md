@@ -70,7 +70,7 @@ A dominant 7 chord is a major chord with a flat seventh added. It sounds open an
 
 1. Look at each chord diagram and place the fingers one at a time.
 2. Strum slowly and pick each string to check it rings.
-3. Change between each pair of chords. Practise the three pairs: A7 to D7, D7 to E7, E7 to A7.
+3. Change between each pair of chords. Practice the three pairs: A7 to D7, D7 to E7, E7 to A7.
 4. Lift all fingers at once and move them together.
 5. Look for the shortest path between the shapes.
 

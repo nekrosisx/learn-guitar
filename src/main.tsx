@@ -1,11 +1,13 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { registerSW } from 'virtual:pwa-register';
 import { App } from './App';
 import { loadProgress } from './progress/store';
+import { initTheme } from './ui/theme';
+import { initPwa } from './ui/pwa';
 import './styles.css';
 
-registerSW({ immediate: true });
+initTheme();
+initPwa();
 void loadProgress();
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

@@ -1,8 +1,10 @@
+import { Pause, Play, Repeat, Trash2, Upload, Volume2, VolumeX, Headphones, Flag } from 'lucide-react';
 import { createStore, del, get, keys, set } from 'idb-keyval';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { getAudioContext } from '../../audio/context';
 import { audibleParts, clamp, formatTime, peaks, SPEEDS } from '../../playalong/peaks';
 import { trainerStep } from '../../playalong/trainer';
+import { useTheme } from '../../ui/theme';
 
 interface StoredPart {
   name: string;
@@ -71,22 +73,25 @@ export function SongLoop() {
   const current = songs.find((s) => s.id === selected);
   return (
     <div className="tool">
-      <p className="meta">Load your own songs. They stay on this device and are never uploaded. Pick one file for the full song, or several files for the parts (for example guitar, bass, drums, other) so you can mute the guitar and play it yourself.</p>
-      <label>Add song or parts
+      <p className="meta sl-intro">Load your own songs. They stay on this device and are never uploaded. Pick one file for the full song, or several files for the parts (for example guitar, bass, drums, other) so you can mute the guitar and play it yourself.</p>
+      <label className="dropzone">
+        <Upload />
+        <span className="dz-title">Add a song or its parts</span>
+        <span className="dz-sub">mp3, wav, m4a, ogg or flac</span>
         <input type="file" accept="audio/*" multiple onChange={(e) => { void onFiles(e.target.files); e.target.value = ''; }} />
       </label>
       {error && <p className="notice" role="alert">{error}</p>}
       {songs.length > 0 && (
-        <div className="row">
-          <select value={selected} onChange={(e) => setSelected(e.target.value)} aria-label="Song" style={{ flex: 1 }}>
+        <div className="row sl-pick">
+          <select value={selected} onChange={(e) => setSelected(e.target.value)} aria-label="Song">
             {songs.map((s) => <option key={s.id} value={s.id}>{s.name}{s.parts.length > 1 ? ` (${s.parts.length} parts)` : ''}</option>)}
           </select>
-          <button className="danger" style={{ marginTop: 0 }} onClick={async () => {
+          <button className="danger icon" aria-label="Delete song" title="Delete song" onClick={async () => {
             if (current && window.confirm(`Delete "${current.name}" from this device?`)) {
               await del(current.id, store);
               await refresh();
             }
-          }}>Delete</button>
+          }}><Trash2 /></button>
         </div>
       )}
       {current ? <Looper key={current.id} song={current} /> : <p className="meta">No songs yet.</p>}
@@ -114,6 +119,7 @@ function Looper({ song }: { song: StoredSong }) {
   const [solo, setSolo] = useState(song.parts.map(() => false));
   const [loadError, setLoadError] = useState('');
   const canvas = useRef<HTMLCanvasElement>(null);
+  const { resolved: theme } = useTheme();
   const live = useRef({ loop, loopOn, trainerOn });
   live.current = { loop, loopOn, trainerOn };
 
@@ -210,12 +216,18 @@ function Looper({ song }: { song: StoredSong }) {
     const ctx = c?.getContext('2d');
     if (!c || !ctx) return;
     const css = getComputedStyle(c);
-    const accent = css.getPropertyValue('--accent').trim() || '#2a6fdb';
-    const fg = css.getPropertyValue('--muted').trim() || '#888';
+    const accent = css.getPropertyValue('--accent').trim() || '#c2570c';
+    const fg = css.getPropertyValue('--text-2').trim() || '#888';
+    const bg = css.getPropertyValue('--surface-2').trim() || 'transparent';
+    const grid = css.getPropertyValue('--border').trim() || '#8884';
     ctx.clearRect(0, 0, WAVE_W, WAVE_H);
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, WAVE_W, WAVE_H);
+    ctx.fillStyle = grid;
+    ctx.fillRect(0, WAVE_H / 2, WAVE_W, 1);
     const x = (t: number) => (duration ? (t / duration) * WAVE_W : 0);
     if (duration) {
-      ctx.globalAlpha = 0.18;
+      ctx.globalAlpha = 0.12;
       ctx.fillStyle = accent;
       ctx.fillRect(x(loop[0]), 0, x(loop[1]) - x(loop[0]), WAVE_H);
       ctx.globalAlpha = 1;
@@ -231,7 +243,7 @@ function Looper({ song }: { song: StoredSong }) {
       ctx.fillRect(x(loop[1]) - 2, 0, 2, WAVE_H);
       ctx.fillRect(x(pos) - 1, 0, 2, WAVE_H);
     }
-  }, [wave, loop, pos, duration]);
+  }, [wave, loop, pos, duration, theme]);
 
   const drag = useRef<{ x0: number; t0: number; moved: boolean } | null>(null);
   const timeAt = (e: React.PointerEvent<HTMLCanvasElement>) => {
@@ -281,37 +293,54 @@ function Looper({ song }: { song: StoredSong }) {
           if (d && !d.moved) seek(d.t0);
         }}
       />
-      <p className="meta">{formatTime(pos)} of {formatTime(duration)} · loop {formatTime(loop[0])} to {formatTime(loop[1])}</p>
-      <div className="row two">
-        <button onClick={() => setLoop([clamp(pos, 0, loop[1] - 0.2), loop[1]])}>Loop start here</button>
-        <button onClick={() => setLoop([loop[0], clamp(pos, loop[0] + 0.2, duration)])}>Loop end here</button>
+      <div className="sl-times">
+        <span className="num">{formatTime(pos)}</span>
+        <span className="num">{formatTime(duration)}</span>
       </div>
-      <div className="row two">
-        <button onClick={() => setLoop([0, duration])}>Whole song</button>
-        <label className="check"><input type="checkbox" checked={loopOn} onChange={(e) => setLoopOn(e.target.checked)} /> Repeat the loop</label>
+      <div className="sl-transport">
+        <button className="primary sl-play" onClick={() => void toggle()} disabled={!duration} aria-label={playing ? 'Pause' : 'Play'}>
+          {playing ? <Pause fill="currentColor" /> : <Play fill="currentColor" />}
+        </button>
+        <button onClick={() => setLoop([clamp(pos, 0, loop[1] - 0.2), loop[1]])}><Flag />Loop start</button>
+        <button onClick={() => setLoop([loop[0], clamp(pos, loop[0] + 0.2, duration)])}><Flag />Loop end</button>
       </div>
-      <button className="primary big" onClick={() => void toggle()} disabled={!duration}>{playing ? 'Pause' : 'Play'}</button>
-      <label>Speed: {speed}%
-        <input type="range" min={SPEEDS.min * 100} max={SPEEDS.max * 100} step={SPEEDS.step * 100} value={speed} onChange={(e) => { const v = Number(e.target.value); setSpeed(v); setTrainer({ current: v, clean: 0 }); }} />
+      <div className="sl-region">
+        <div className="sl-region-text">
+          <span className="sl-k">Loop</span>
+          <span className="num">{formatTime(loop[0])} to {formatTime(loop[1])}</span>
+        </div>
+        <button className="sm" onClick={() => setLoop([0, duration])}>Whole song</button>
+      </div>
+      <label className="switch"><span className="sl-switch-text"><Repeat />Repeat the loop</span>
+        <input type="checkbox" role="switch" checked={loopOn} onChange={(e) => setLoopOn(e.target.checked)} />
       </label>
-      <p className="meta">The pitch stays the same when you slow it down.</p>
+      <div className="sl-speed">
+        <div className="row between">
+          <span className="sl-k">Speed</span>
+          <span className="sl-val num">{speed}%</span>
+        </div>
+        <input type="range" aria-label="Speed" min={SPEEDS.min * 100} max={SPEEDS.max * 100} step={SPEEDS.step * 100} value={speed} onChange={(e) => { const v = Number(e.target.value); setSpeed(v); setTrainer({ current: v, clean: 0 }); }} />
+        <p className="meta">The pitch stays the same when you slow it down.</p>
+      </div>
       {song.parts.length > 1 && (
-        <div>
+        <div className="sl-parts">
           <h3>Parts</h3>
-          {song.parts.map((p, i) => (
-            <div className="part-row" key={i}>
-              <span className="name">{p.name}</span>
-              <button aria-pressed={mute[i]} onClick={() => setMute((m) => m.map((x, j) => (j === i ? !x : x)))}>Mute</button>
-              <button aria-pressed={solo[i]} onClick={() => setSolo((m) => m.map((x, j) => (j === i ? !x : x)))}>Solo</button>
-            </div>
-          ))}
+          <div className="list">
+            {song.parts.map((p, i) => (
+              <div className="part-row" key={i}>
+                <span className="name">{p.name}</span>
+                <button className="sm" aria-pressed={mute[i]} onClick={() => setMute((m) => m.map((x, j) => (j === i ? !x : x)))}>{mute[i] ? <VolumeX /> : <Volume2 />}Mute</button>
+                <button className="sm" aria-pressed={solo[i]} onClick={() => setSolo((m) => m.map((x, j) => (j === i ? !x : x)))}><Headphones />Solo</button>
+              </div>
+            ))}
+          </div>
         </div>
       )}
-      <h3>Speed trainer</h3>
-      <label className="check"><input type="checkbox" checked={trainerOn} onChange={(e) => { setTrainerOn(e.target.checked); setTrainer({ current: speed, clean: 0 }); setMessage(''); }} /> Raise the speed after clean rounds</label>
+      <h3 className="sl-h">Speed trainer</h3>
+      <label className="switch"><span>Raise the speed after clean rounds</span><input type="checkbox" role="switch" checked={trainerOn} onChange={(e) => { setTrainerOn(e.target.checked); setTrainer({ current: speed, clean: 0 }); setMessage(''); }} /></label>
       {trainerOn && (
         <>
-          <label>Goal speed: {target}%
+          <label>Goal speed: <span className="num">{target}%</span>
             <input type="range" min={55} max={100} step={5} value={target} onChange={(e) => setTarget(Number(e.target.value))} />
           </label>
           <p className="meta">After each time through the loop you say if it was clean. Three clean in a row raises the speed by {SPEED_STEP}%.</p>
