@@ -20,7 +20,8 @@ async function persist() {
 export async function loadProgress() {
   try {
     const saved = await get<ProgressState>(KEY);
-    if (saved) state = { ...EMPTY_STATE, ...saved, lessonsDone: saved.lessonsDone ?? {}, last: saved.last ?? null };
+    // always a new object, so components waiting for "ready" render again
+    state = saved ? { ...EMPTY_STATE, ...saved, lessonsDone: saved.lessonsDone ?? {}, last: saved.last ?? null } : { ...EMPTY_STATE };
   } catch {
     /* ignore */
   }

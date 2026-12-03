@@ -60,8 +60,8 @@ describe('backing parsing and validation', () => {
   it('real content has no backing errors and some backing', () => {
     const errs = validate(content).filter((p) => p.level === 'error');
     expect(errs).toEqual([]);
-    const withBacking = content.lessons.flatMap((l) => l.exercises).filter((e) => e.backing);
-    expect(withBacking.length).toBeGreaterThan(10);
+    const withTrack = content.lessons.flatMap((l) => l.exercises).filter((e) => e.backing || e.jam);
+    expect(withTrack.length).toBeGreaterThan(10);
     expect(splitFrontmatter).toBeDefined();
   });
 });

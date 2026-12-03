@@ -65,7 +65,7 @@ export function JamPicker({ ex, bpm }: { ex: Exercise; bpm?: number }) {
       ) : style && built ? (
         <>
           <p className="meta jam-note">{style.note}</p>
-          {built.chordNames.length > 0 && <p className="jam-chords num" aria-label="Chords">{built.chordNames.join(' · ')}</p>}
+          {built.backing.chords.length > 0 && <p className="jam-chords num" aria-label="Chords, one bar each">{built.backing.chords.join(' · ')}</p>}
           <PlayAlongPanel
             key={style.id}
             backing={built.backing}
