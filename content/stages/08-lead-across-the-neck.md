@@ -29,7 +29,7 @@ checks:
 songs:
   - title: The Thrill Is Gone
     artist: B.B. King
-    why: A slow minor blues with long bends, slow vibrato and a lot of space.
+    why: A slow minor blues in B minor with long bends, slow vibrato and a lot of space. The last lesson of this stage teaches its chords and a simple solo.
   - title: Hideaway
     artist: Freddie King
     why: A blues instrumental with sharp picking and short, crisp licks.
@@ -45,4 +45,4 @@ songs:
 ---
 Until now you have played the minor pentatonic scale in one place on the neck. In this stage you learn the other four shapes and join them, so you can play lead anywhere. You add the blue note, the major pentatonic scale and double stops. These give you more colors than the minor scale alone.
 
-Then you learn to follow the chords. You aim for a chord tone when the chord changes, you finish a chorus with a turnaround, and you learn three licks in the style of classic blues players. The stage ends with two written solos, one in a major blues and one in a minor blues. Take them slowly, one part at a time.
+Then you learn to follow the chords. You aim for a chord tone when the chord changes, you finish a chorus with a turnaround, and you learn three licks in the style of classic blues players. Then you play two written solos, one in a major blues and one in a minor blues. The stage ends with "The Thrill Is Gone" by B.B. King: its chords and a simple solo in B minor. Take them slowly, one part at a time.

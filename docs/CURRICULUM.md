@@ -99,6 +99,7 @@ Each lesson is a short beginner sequence: 2 to 4 exercises (steps), each a small
 8. Licks in the style of classic blues players
 9. **(piece)** 12-bar blues solo
 10. **(piece)** Minor blues solo
+11. **(piece)** The Thrill Is Gone (B.B. King): the chords in B minor and a simple original solo
 
 ## Stage 9. Fingerstyle, tapping and odd meters (about 5 to 6 weeks)
 1. Fingers p, i, m, a
